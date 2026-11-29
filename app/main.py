@@ -24,8 +24,8 @@ import tempfile
 import threading
 from pathlib import Path
 
-from fastapi import Body, FastAPI, HTTPException
-from fastapi.responses import FileResponse
+from fastapi import Body, FastAPI, HTTPException, Request
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -85,6 +85,23 @@ def player_binary() -> Path:
     raise RuntimeError("jazz-lab-player is not built - run cargo build --release in player/")
 
 
+MAX_UPLOAD = 20 * 1024 * 1024        # bytes, after decoding
+
+
+def decoded(data: str) -> bytes:
+    """A base64 upload, refused before decoding if it would be over MAX_UPLOAD."""
+    if len(data) > MAX_UPLOAD * 4 // 3 + 4:
+        raise HTTPException(413, "that file is over 20 MB")
+    return base64.b64decode(data)
+
+
+def check_line(line: str) -> None:
+    """The player reads one command per line, so a line break inside a value
+    would start a second command. Refuse any control character outright."""
+    if any(ord(c) < 32 or ord(c) == 127 for c in line):
+        raise HTTPException(400, "that value has a control character in it")
+
+
 class Player:
     """One long-lived player subprocess, serialised behind a lock.
 
@@ -117,6 +134,7 @@ class Player:
         return self._proc
 
     def command(self, line: str) -> dict:
+        check_line(line)
         with self._lock:
             proc = self._ensure()
             proc.stdin.write(line + "\n")
@@ -141,6 +159,32 @@ class Player:
 
 player = Player()
 app = FastAPI(title="Jazz Lab")
+
+LOCAL_HOSTS = {"127.0.0.1", "localhost"}
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
+       "object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+
+
+@app.middleware("http")
+async def local_only(request: Request, call_next):
+    """Only this machine's own page may drive the server. The Host check stops a
+    web page that points its own domain at 127.0.0.1 (DNS rebinding); the Origin
+    check stops any other web page sending requests that change things."""
+    host = request.headers.get("host", "").rsplit(":", 1)[0]
+    if host not in LOCAL_HOSTS:
+        return JSONResponse({"detail": "Jazz Lab only answers on 127.0.0.1 or localhost"}, status_code=403)
+    if int(request.headers.get("content-length") or 0) > MAX_UPLOAD * 4 // 3 + 1024 * 1024:
+        return JSONResponse({"detail": "that file is over 20 MB"}, status_code=413)
+    if request.method not in ("GET", "HEAD", "OPTIONS"):
+        origin = request.headers.get("origin")
+        if origin is not None and origin not in (f"http://{h}:{request.url.port}" for h in LOCAL_HOSTS):
+            return JSONResponse({"detail": "requests from other websites are refused"}, status_code=403)
+        if request.headers.get("sec-fetch-site") in ("cross-site", "same-site"):
+            return JSONResponse({"detail": "requests from other websites are refused"}, status_code=403)
+    response = await call_next(request)
+    response.headers["Content-Security-Policy"] = CSP
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    return response
 _loaded: dict[str, list[dict]] = {}
 _functions: dict | None = None
 
@@ -342,7 +386,7 @@ def import_pdf_chart(payload: dict = Body(...)) -> dict:
         if payload.get("data"):
             with tempfile.TemporaryDirectory() as tmp:
                 path = Path(tmp) / (Path(payload.get("name") or "chart.pdf").name or "chart.pdf")
-                path.write_bytes(base64.b64decode(payload["data"]))
+                path.write_bytes(decoded(payload["data"]))
                 song = pdfchart.read_pdf(path)
         elif (payload.get("text") or "").strip():
             song = pdfchart.parse_text(payload["text"], payload.get("name") or "pasted chart")
@@ -362,7 +406,7 @@ def import_score_file(payload: dict = Body(...)) -> dict:
     try:
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / name
-            path.write_bytes(base64.b64decode(payload["data"]))
+            path.write_bytes(decoded(payload["data"]))
             song = scorefile.read_file(path)
     except scorefile.ScoreError as err:
         raise HTTPException(400, str(err)) from err
@@ -692,6 +736,15 @@ PATCH_FOLDERS = {"MultiSampler": "multi_sampler", "DrumSampler": "drum_sampler"}
 # Instruments are baked into each generated project, so loading a tune would
 # otherwise drop you back to the Rhodes every time. Remember what was picked
 # and put it back after each load.
+def patch_file(path: str) -> str:
+    """The patch a part may take: an .orpt file in one of the instrument folders."""
+    resolved = Path(path).resolve()
+    if (resolved.suffix != ".orpt" or not resolved.is_file()
+            or not any(resolved.is_relative_to((INSTRUMENTS / f).resolve()) for f in PATCH_FOLDERS.values())):
+        raise HTTPException(400, "that is not one of Jazz Lab's instruments")
+    return str(resolved)
+
+
 chosen: dict[str, str] = {}          # by role (piano, bass, drums, ...), not position
 # What the player has been told since the last load (tempo, and per part index
 # "mute" / "level"), so an export renders what is being heard.
@@ -743,6 +796,7 @@ def patches() -> dict:
 def part_patch(index: int, path: str) -> dict:
     if not 0 <= index < len(player.parts):
         raise HTTPException(400, f"there are only {len(player.parts)} parts")
+    path = patch_file(path)
     reply = player.command(f"patch {index} {path}")
     if not reply.get("ok"):
         raise HTTPException(400, reply.get("error", "the player refused that patch"))
@@ -859,6 +913,7 @@ def export(title: str, collection: str = DEFAULT_COLLECTION, key: str = "", styl
                             stdout=subprocess.PIPE, text=True, bufsize=1)
     try:
         def ask(line: str) -> dict:
+            check_line(line)
             proc.stdin.write(line + "\n")
             proc.stdin.flush()
             return json.loads(proc.stdout.readline() or "{}")

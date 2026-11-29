@@ -26,6 +26,8 @@ from pathlib import Path
 from . import ireal
 from .scales import CHORD
 
+MAX_SCORE = 20 * 1024 * 1024     # bytes, once unpacked
+
 
 class ScoreError(ValueError):
     """The file can't become a chart; the message says why, for the user."""
@@ -137,7 +139,12 @@ def read_musicxml(path: Path) -> Score:
                           and not n.startswith("META-INF")), None)
             if not inner:
                 raise ScoreError("that .mxl holds no score")
-            raw = z.read(inner)
+            if z.getinfo(inner).file_size > MAX_SCORE:
+                raise ScoreError("that .mxl unpacks to more than 20 MB")
+            with z.open(inner) as f:
+                raw = f.read(MAX_SCORE + 1)      # the size in the header can lie
+            if len(raw) > MAX_SCORE:
+                raise ScoreError("that .mxl unpacks to more than 20 MB")
     try:
         root = ET.fromstring(raw)
     except ET.ParseError as err:

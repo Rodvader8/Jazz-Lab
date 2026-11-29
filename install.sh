@@ -28,7 +28,8 @@ command -v curl >/dev/null || fail "curl" "Debian/Ubuntu: sudo apt install curl"
 echo; echo "Python environment (.venv)"
 [ -x .venv/bin/python ] || python3 -m venv .venv || exit 1
 .venv/bin/python -m pip install --quiet --upgrade pip
-.venv/bin/python -m pip install --quiet -r requirements.txt || exit 1
+# requirements.lock pins every package to the version tested, with its hash.
+.venv/bin/python -m pip install --quiet -r requirements.lock || exit 1
 ok "Python packages installed"
 
 # Download a release file and check it against the release's SHA256SUMS.
