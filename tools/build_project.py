@@ -287,6 +287,9 @@ def walking_bass(chords: list[dict], beats_per_bar: int) -> list[dict]:
         root_pc = PITCH[chord["root"]]
         intervals = CHORD.get(chord["quality"], CHORD["7"])
         tones = {(root_pc + s) % 12 for s in intervals}
+        if chord.get("bass") in PITCH:                 # a slash chord: the bass note on the change
+            root_pc = PITCH[chord["bass"]]
+            tones.add(root_pc)
 
         count = max(1, int(round(chord["beats"])))
         root = near(root_pc, previous, BASS_LOW, BASS_HIGH)
@@ -349,7 +352,7 @@ def drum_pattern(total_beats: float, beats_per_bar: int) -> list[dict]:
 # Comping, built around what separates modern playing from swing-era vocabulary.
 #
 # The first attempt here used Charleston-family cells on a rotating cycle: about
-# 2.4 hits a bar, mostly on the grid, nearly always sounding beat 1. Post-bop
+# 2.4 hits a bar, mostly on the grid, nearly always sounding beat 1. Hard-bop
 # and contemporary players do close to the opposite - far more space, the
 # downbeat often left to the bass, and figures that cut across the barline
 # rather than sitting inside it.

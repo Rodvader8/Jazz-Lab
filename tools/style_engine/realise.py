@@ -49,7 +49,7 @@ def chart_from_jazzlab(song: dict) -> dict:
     meter = song.get("meter") or "4/4"
     return {"chords": chords, "total": last["beat"] + last["beats"],
             "beats_per_bar": int(meter.split("/")[0]), "title": song.get("title", ""),
-            "tempo": song.get("tempo")}
+            "tempo": song.get("tempo"), "key": song.get("key") or chords[0]["root"]}
 
 
 # ---- voicings ---------------------------------------------------------------------
@@ -206,7 +206,7 @@ class Realiser:
             parts_end = self.ending(chart, end, bpb)
             for k in parts:
                 parts[k] += parts_end.get(k, [])
-            end += 2 * bpb
+            end += 3 * bpb                           # two bars of ending and a bar to ring out
         # Which chord each comping hit voices, as (time, the chord's start): for tests.
         return {"parts": parts, "total_beats": end, "style": self.s["name"], "hits": hit_log}
 
@@ -359,9 +359,9 @@ class Realiser:
         notes, prev, direction = [], None, 1
         for i, chord in enumerate(chords):
             nxt = chords[i + 1] if i + 1 < len(chords) else chords[0]
-            root = B.PITCH[chord["root"]]
+            root = B.PITCH[chord.get("bass") if chord.get("bass") in B.PITCH else chord["root"]]
             p = pitches(chord)
-            scale = set(p["scale_pcs"] or p["chord_pcs"])
+            scale = set(p["scale_pcs"] or p["chord_pcs"]) | {root}
             tones = [pc for pc in p["chord_pcs"] if pc != root]
             first_pc = root if self.rng.random() > bs.get("third_on_change", 0.1) or not tones else tones[0]
             start = B.near(first_pc, prev if prev is not None else (low + high) // 2, low, high)
@@ -435,7 +435,7 @@ class Realiser:
     def _tone(self, chord: dict, choice: list, near_to: int, low: int, high: int) -> int:
         names, weights = zip(*choice)
         pick = self.rng.choices(names, weights)[0]
-        root = B.PITCH[chord["root"]]
+        root = B.PITCH[chord.get("bass") if chord.get("bass") in B.PITCH else chord["root"]]
         fifth = 7 if "b5" not in chord["quality"] and "dim" not in chord["quality"] else 6
         pc = (root + {"R": 0, "5": fifth}.get(pick, 0)) % 12
         return B.near(pc, near_to, low, high)
@@ -599,18 +599,36 @@ class Realiser:
     # -- ending --
 
     def ending(self, chart: dict, at: float, bpb: int) -> dict:
-        """Two bars on the tonic: one held chord, the bass on the root, a cymbal to finish."""
-        last = chart["chords"][0]
+        """Two bars on the tonic of the tune's key, led in by a drum fill: a 13 chord for a
+        blues, a 6/9 for a major key, a minor 6/9 for a minor one. Cymbal and bass ring out."""
+        key = chart.get("key") or chart["chords"][0]["root"]
+        minor = key[0].islower()
+        root = key[0].upper() + key[1:]
+        blues = not minor and chart["chords"][0]["quality"].startswith("7") and chart["chords"][0]["root"] == root
+        if blues:
+            quality, shape = "7", [4, 9, 10, 14]          # 3, 13, b7, 9
+        elif minor:
+            quality, shape = "-6", [3, 9, 14, 19]         # b3, 6, 9, 5
+        else:
+            quality, shape = "6", [4, 9, 14, 19]          # 3, 6, 9, 5
         cs = self.s["comp"]
-        keys = place(last, "four", None, cs["top_note"], *cs["range"])
-        root = B.PITCH[last["root"]]
-        bass_key = B.near(root, 36, B.BASS_LOW, B.BASS_HIGH)
-        return {
-            "piano": [{"key": k, "start": at, "length": 2 * bpb - 0.5, "velocity": 0.5} for k in keys],
-            "bass": [{"key": bass_key, "start": at, "length": 2 * bpb - 0.5, "velocity": 0.7}],
-            "drums": [{"key": self.s["drums"]["ending_note"], "start": at, "length": 2.0, "velocity": 0.75},
-                      {"key": KICK, "start": at, "length": 0.5, "velocity": 0.6}],
-        }
+        low, high = cs["range"]
+        rpc = B.PITCH[root]
+        top = cs["top_note"]
+        base = min(range(low - 12, high + 1), key=lambda n: abs(n + shape[-1] - top) if n % 12 == rpc else 999)
+        keys = [base + s for s in shape]
+        bass_key = B.near(rpc, 36, B.BASS_LOW, B.BASS_HIGH)
+        ring = 2 * bpb + 2
+        drums = [{"key": self.s["drums"]["ending_note"], "start": at, "length": ring, "velocity": 0.8},
+                 {"key": KICK, "start": at, "length": 0.5, "velocity": 0.7}]
+        # A short fill on the last beat before it.
+        snare = self.s["drums"].get("snare_note", 37)
+        for k, off in enumerate((-1.0, -2 / 3, -1 / 3)):
+            drums.append({"key": snare, "start": at + off, "length": 0.2, "velocity": round(0.45 + 0.1 * k, 3)})
+        out = {"piano": [{"key": k, "start": at, "length": ring, "velocity": 0.55} for k in keys],
+               "bass": [{"key": bass_key, "start": at, "length": ring, "velocity": 0.72}],
+               "drums": drums}
+        return out
 
 
 def to_project(result: dict, tempo: float | None = None, patches: dict | None = None) -> dict:

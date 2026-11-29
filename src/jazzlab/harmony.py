@@ -9,8 +9,10 @@ a chord) is an optional prior that a caller passes in.
 """
 from __future__ import annotations
 
+import json
 import math
 from collections import Counter
+from pathlib import Path
 from functools import lru_cache
 
 from .notation import PITCH_CLASS
@@ -235,16 +237,36 @@ RULES = {
     "minor_colour": ("Minor colour", 1),
     "dom_chain": ("Dominant chain", 2),
     "minor_ii": ("Minor ii-V", 2),
+    # Hard-bop
+    "sus_ii_v": ("Sus chord for the ii-V", 1),
+    "upper_structure": ("Upper-structure triad", 1),
+    "pedal": ("Pedal point under the ii-V", 2),
+    "deceptive": ("Deceptive resolution", 2),
+    "borrowed": ("Borrowed bVI-bVII cadence", 2),
+    "constant_structure": ("Constant structure", 3),
+    "side_slip": ("Side-slipped ii-V", 3),
 }
+
+# Which rules the Harmony control offers. data/substitutions.json can name a subset;
+# without it every rule is on.
+_OFFERED_FILE = Path(__file__).resolve().parents[2] / "data" / "substitutions.json"
+
+
+def offered() -> set[str]:
+    if _OFFERED_FILE.exists():
+        return set(json.loads(_OFFERED_FILE.read_text())["offered"])
+    return set(RULES)
 
 
 def _pc(chord: dict) -> int:
     return PITCH_CLASS[chord["root"]]
 
 
-def _mk(root_pc: int, quality: str, beat: float, beats: float) -> dict:
+def _mk(root_pc: int, quality: str, beat: float, beats: float, bass: int | None = None) -> dict:
+    """A chord; `bass` makes it a slash chord (the bass note under another chord)."""
     return {"beat": beat, "beats": beats, "root": name(root_pc), "quality": quality,
-            "symbol": f"{name(root_pc)}{quality}", "bass": None}
+            "symbol": f"{name(root_pc)}{quality}" + (f"/{name(bass)}" if bass is not None else ""),
+            "bass": name(bass) if bass is not None else None}
 
 
 def _adjacent(chords: list[dict], i: int) -> bool:
@@ -354,20 +376,21 @@ def options(song: dict, min_beats: float = 1.0) -> list[dict]:
                               f"{c['symbol']} -> {name((r + 7) % 12)}-7b5 {name(r)}7b9: a minor ii-V.", "mi",
                               harder=not dom_to_tonic))
 
-        # ii-V-I from three adjacent chords: Coltrane changes through the ii and V.
+        # ii-V-I, a bar each: Coltrane changes through the ii, the V and the first bar of the I,
+        # six chords two beats apart, the way the cycle is usually played over a ii-V-I.
         if (i + 2 < len(chords) and _adjacent(chords, i) and _adjacent(chords, i + 1) and q == "-7"
                 and chords[i + 1]["quality"] in DOMINANTS and (_pc(chords[i + 1]) - r) % 12 == 5
                 and chords[i + 2]["quality"] in MAJOR_TONICS and (_pc(chords[i + 2]) - r) % 12 == 10
-                and d + chords[i + 1]["beats"] >= 6):
+                and d == 4 and chords[i + 1]["beats"] == 4 and chords[i + 2]["beats"] >= 4):
             tonic = _pc(chords[i + 2])
             seq = [(r, "-7"), ((tonic + 3) % 12, "7"), ((tonic + 8) % 12, "maj7"),
                    ((tonic + 11) % 12, "7"), ((tonic + 4) % 12, "maj7"), ((tonic + 7) % 12, "7")]
-            total = d + chords[i + 1]["beats"]
-            share = total / len(seq)
-            out.append(_offer("coltrane", chords, i, i + 1,
-                              [_mk(rt, ql, b + k * share, share) for k, (rt, ql) in enumerate(seq)],
+            new = [_mk(rt, ql, b + 2 * k, 2) for k, (rt, ql) in enumerate(seq)]
+            rest = chords[i + 2]["beats"] - 4
+            new.append(_mk(tonic, chords[i + 2]["quality"], b + 12, rest) if rest > 0 else None)
+            out.append(_offer("coltrane", chords, i, i + 2, [c for c in new if c],
                               f"ii-V into {chords[i + 2]['symbol']}, through the major-third cycle: "
-                              + " ".join(name(rt) + ql for rt, ql in seq) + "."))
+                              + " ".join(name(rt) + ql for rt, ql in seq) + f", landing on {chords[i + 2]['symbol']}."))
 
         # I vi ii V (adjacent, one chord each) as two different turnarounds.
         if i + 3 < len(chords) and all(_adjacent(chords, i + k) for k in range(3)):
@@ -386,6 +409,48 @@ def options(song: dict, min_beats: float = 1.0) -> list[dict]:
                                    _mk((r + 1) % 12, "7", c3["beat"], c3["beats"])],
                                   "I vi ii V -> I bIII bVI bII7: the Tadd Dameron turnaround."))
 
+        # ---- hard-bop -------------------------------------------------------------------
+        ii_v = (nxt is not None and q in ("-7", "-7b5") and nxt["quality"] in DOMINANTS
+                and (_pc(nxt) - r) % 12 == 5)
+        target = chords[i + 2] if ii_v and i + 2 < len(chords) and _adjacent(chords, i + 1) else None
+        resolves_home = target is not None and (_pc(target) - _pc(nxt)) % 12 == 5
+        if ii_v:
+            v = _pc(nxt)
+            total = d + nxt["beats"]
+            out.append(_offer("sus_ii_v", chords, i, i + 1, [_mk(v, "7sus4", b, total)],
+                              f"{c['symbol']} {nxt['symbol']} -> {name(v)}7sus4: the ii and V as one sus chord."))
+            out.append(_offer("pedal", chords, i, i + 1,
+                              [_mk(r, q, b, d, bass=v), _mk(v, nxt["quality"], b + d, nxt["beats"])],
+                              f"{c['symbol']} over {name(v)}: the ii sits on the V's root, a pedal into {nxt['symbol']}."))
+            if d >= 4 and nxt["beats"] >= 4:
+                out.append(_offer("side_slip", chords, i, i + 1,
+                                  [_mk((r + 1) % 12, q, b, d / 2), _mk(r, q, b + d / 2, d / 2),
+                                   _mk((v + 1) % 12, nxt["quality"], b + d, nxt["beats"] / 2),
+                                   _mk(v, nxt["quality"], b + d + nxt["beats"] / 2, nxt["beats"] / 2)],
+                                  f"Each chord of the ii-V slides in from a half step above."))
+            if resolves_home and target["quality"] in MAJOR_TONICS:
+                t = _pc(target)
+                out.append(_offer("borrowed", chords, i, i + 1,
+                                  [_mk((t + 8) % 12, "maj7", b, d), _mk((t + 10) % 12, "7", b + d, nxt["beats"])],
+                                  f"ii-V -> {name((t + 8) % 12)}maj7 {name((t + 10) % 12)}7: bVI and bVII borrowed from the minor."))
+                out.append(_offer("constant_structure", chords, i, i + 1,
+                                  [_mk((t + 3) % 12, "maj7#11", b, d), _mk((t + 1) % 12, "maj7#11", b + d, nxt["beats"])],
+                                  f"ii-V -> {name((t + 3) % 12)}maj7#11 {name((t + 1) % 12)}maj7#11: one shape sliding down into {target['symbol']}."))
+        # The dominant with a triad on top: 13b9 (VI over it) or 13#11 (II over it).
+        if q in DOMINANTS and d >= 2:
+            for step, sound in ((9, "13b9"), (2, "13#11")):
+                out.append(_offer("upper_structure", chords, i, i,
+                                  [_mk((r + step) % 12, "", b, d, bass=r)],
+                                  f"{c['symbol']} -> {name((r + step) % 12)}/{name(r)}: a major triad on top for a {sound} sound.", sound))
+        # V into a long tonic: land first on bVImaj7, then the tonic.
+        if dom_to_tonic and major_target and nxt["beats"] >= 8:
+            t = _pc(nxt)
+            nb = nxt["beat"]
+            half = nxt["beats"] / 2
+            out.append(_offer("deceptive", chords, i + 1, i + 1,
+                              [_mk((t + 8) % 12, "maj7", nb, half), _mk(t, nxt["quality"], nb + half, half)],
+                              f"{c['symbol']} lands on {name((t + 8) % 12)}maj7 before {nxt['symbol']}: a deceptive resolution."))
+
         # A chord a semitone above or below the next one, in its last beat.
         if nxt is not None and d >= 2 and q not in DOMINANTS:
             for step, word in ((1, "above"), (-1, "below")):
@@ -395,7 +460,10 @@ def options(song: dict, min_beats: float = 1.0) -> list[dict]:
                 out.append(_offer("approach", chords, i, i,
                                   [_mk(r, q, b, d - 1), _mk(ap, nxt["quality"], b + d - 1, 1)],
                                   f"{name(ap)}{nxt['quality']} a semitone {word} {nxt['symbol']}, leaning in."))
-    return out
+    keep = offered()
+    # Every new chord starts and lasts on the half-beat grid, or the band would play off the time.
+    on_grid = lambda o: all((c["beat"] * 2) % 1 == 0 and (c["beats"] * 2) % 1 == 0 for c in o["new"])
+    return [o for o in out if o["rule"] in keep and on_grid(o)]
 
 
 def choose(opts: list[dict], strength: int, bars: float, beats_per_bar: int = 4, seed: int = 1) -> list[dict]:

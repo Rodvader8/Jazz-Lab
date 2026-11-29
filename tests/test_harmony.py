@@ -139,7 +139,35 @@ class Substitutions(unittest.TestCase):
             self.assertTrue(all(o["strength"] <= k for o in H.choose(opts, k, song["bars"], 4, 1)))
         self.assertEqual(H.choose(opts, 0, song["bars"], 4, 1), [])
 
+    def test_the_hard_bop_set_is_what_is_offered(self):
+        song = next(s for s in self.songs if s["title"] == "Rhythm Changes")
+        rules = {o["rule"] for o in H.options(song)}
+        self.assertFalse(rules & {"tritone", "dim_passing", "turnaround_iii", "turnaround_dameron",
+                                  "related_ii", "dom_chain", "iv_minor"})
+        self.assertTrue({"sus_ii_v", "pedal", "upper_structure", "borrowed", "constant_structure"} <= rules)
+
+    def test_the_hard_bop_rules_spell_what_they_say(self):
+        song = {"bars": 4, "meter": "4/4", "chords": [
+            {"beat": 0, "beats": 4, "symbol": "D-7", "root": "D", "quality": "-7"},
+            {"beat": 4, "beats": 4, "symbol": "G7", "root": "G", "quality": "7"},
+            {"beat": 8, "beats": 8, "symbol": "Cmaj7", "root": "C", "quality": "maj7"}]}
+        subs = {}
+        for o in H.options(song):
+            subs.setdefault(o["rule"], o)
+        self.assertEqual(subs["sus_ii_v"]["now"], ["G7sus4"])
+        self.assertEqual(subs["pedal"]["now"], ["D-7/G", "G7"])
+        self.assertEqual(subs["borrowed"]["now"], ["Abmaj7", "Bb7"])
+        self.assertEqual(subs["constant_structure"]["now"], ["Ebmaj7#11", "Dbmaj7#11"])
+        self.assertEqual(subs["side_slip"]["now"], ["Eb-7", "D-7", "Ab7", "G7"])
+        self.assertEqual(subs["deceptive"]["now"], ["Abmaj7", "Cmaj7"])
+        self.assertIn("E/G", [n for o in H.options(song) if o["rule"] == "upper_structure" for n in o["now"]])
+
     def test_the_tritone_sub_is_the_textbook_one(self):
+        from unittest import mock
+        with mock.patch.object(H, "offered", lambda: set(H.RULES)):
+            self._tritone()
+
+    def _tritone(self):
         song = {"bars": 2, "meter": "4/4", "chords": [
             {"beat": 0, "beats": 4, "symbol": "D-7", "root": "D", "quality": "-7"},
             {"beat": 4, "beats": 4, "symbol": "G7", "root": "G", "quality": "7"},
