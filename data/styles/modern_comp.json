@@ -1,0 +1,121 @@
+{
+ "name": "modern_comp",
+ "label": "Modern Comp",
+ "group": "Swing",
+ "beats_per_bar": 4,
+ "description": "Sparse, displaced comping: rootless voicings that leave beat 1 to the bass, pushes into the next chord, stabs against held chords.",
+ "tempo": 140,
+ "tempo_min": 70,
+ "tempo_max": 260,
+ "instruments": {
+  "piano": "Electric Piano",
+  "bass": "Upright Bass",
+  "drums": "Brushes Kit"
+ },
+ "mix": [
+  0.68,
+  0.8,
+  0.8
+ ],
+ "comp": {
+  "density_by_chorus": [
+   1.7,
+   3.5
+  ],
+  "slot_weights": [
+   0.165,
+   0.081,
+   0.096,
+   0.079,
+   0.008,
+   0.153,
+   0.079,
+   0.001,
+   0.066,
+   0.118,
+   0.002,
+   0.152
+  ],
+  "kinds": {
+   "single": 0.23,
+   "dyad": 0.12,
+   "three": 0.07,
+   "four": 0.25,
+   "shell": 0.06,
+   "rooted": 0.27
+  },
+  "top_note": 67,
+  "range": [
+   48,
+   78
+  ],
+  "velocity": [
+   0.69,
+   0.15
+  ],
+  "offbeat_accent": 0.03,
+  "medium": {
+   "first_hit": {
+    "-0.333": 0.45,
+    "0": 0.38,
+    "0.667": 0.08,
+    "1.667": 0.06,
+    "2.667": 0.03
+   },
+   "skip_short": 0.19,
+   "answer_per_bar": 0.55,
+   "min_gap": 1.5,
+   "min_any_gap": 0.67,
+   "length": {
+    "short": 0.36,
+    "medium": 0.32,
+    "long": 0.32
+   },
+   "answer_single": 0.25
+  },
+  "fast": {
+   "first_hit": {
+    "-0.333": 0.2,
+    "0": 0.52,
+    "0.667": 0.11,
+    "1": 0.1,
+    "1.667": 0.02,
+    "2": 0.04
+   },
+   "skip_short": 0.1,
+   "answer_per_bar": 0.35,
+   "min_gap": 1.5,
+   "min_any_gap": 0.67,
+   "length": {
+    "short": 0.44,
+    "medium": 0.17,
+    "long": 0.39
+   },
+   "answer_single": 0.1
+  },
+  "fast_from": [
+   170,
+   240
+  ],
+  "notes": "Medium-tempo numbers measured from a hard-bop/post-bop reference style; fast numbers from fast bebop/post-bop trios. One hit per chord under a bar; a second only on a chord of a bar or more, 1.5 beats or more after the first."
+ },
+ "bass": {
+  "velocity": [
+   0.72,
+   0.06
+  ],
+  "two_feel_first_chorus_share": 0.2
+ },
+ "drums": {
+  "ride_note": 41,
+  "ride_skip": 0.5,
+  "hat_on_2_and_4": true,
+  "snare_note": 37,
+  "snare_per_bar": 0.7,
+  "snare_velocity": 0.4,
+  "kick_per_bar": 0.11,
+  "kick_velocity": 0.45,
+  "fill_every": 8,
+  "ending_note": 41
+ }
+}

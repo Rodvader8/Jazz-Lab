@@ -1,0 +1,119 @@
+{
+ "name": "bright_trio",
+ "label": "Bright Trio",
+ "group": "Swing",
+ "beats_per_bar": 4,
+ "description": "Busier, bluesy piano-trio comping: short hits on 1 and 3 and the and-of-1, crisp ride, snare and kick talking back.",
+ "tempo": 180,
+ "tempo_min": 100,
+ "tempo_max": 300,
+ "instruments": {
+  "piano": "Grand Piano",
+  "bass": "Upright Bass",
+  "drums": "Sticks Kit"
+ },
+ "mix": [
+  0.68,
+  0.8,
+  0.75
+ ],
+ "comp": {
+  "density_by_chorus": [
+   2.6,
+   4.2
+  ],
+  "slot_weights": [
+   0.193,
+   0.005,
+   0.13,
+   0.102,
+   0.0,
+   0.077,
+   0.188,
+   0.039,
+   0.099,
+   0.082,
+   0.001,
+   0.084
+  ],
+  "kinds": {
+   "single": 0.22,
+   "dyad": 0.11,
+   "three": 0.12,
+   "four": 0.22,
+   "shell": 0.03,
+   "rooted": 0.3
+  },
+  "top_note": 65,
+  "range": [
+   44,
+   74
+  ],
+  "velocity": [
+   0.73,
+   0.11
+  ],
+  "offbeat_accent": 0.04,
+  "medium": {
+   "first_hit": {
+    "-0.333": 0.3,
+    "0": 0.42,
+    "0.667": 0.28
+   },
+   "skip_short": 0.05,
+   "answer_per_bar": 0.65,
+   "min_gap": 1.5,
+   "min_any_gap": 0.67,
+   "length": {
+    "short": 0.53,
+    "medium": 0.235,
+    "long": 0.235
+   },
+   "answer_single": 0.25
+  },
+  "fast": {
+   "first_hit": {
+    "-0.333": 0.2,
+    "0": 0.52,
+    "0.667": 0.11,
+    "1": 0.1,
+    "1.667": 0.02,
+    "2": 0.04
+   },
+   "skip_short": 0.1,
+   "answer_per_bar": 0.42,
+   "min_gap": 1.5,
+   "min_any_gap": 0.67,
+   "length": {
+    "short": 0.44,
+    "medium": 0.17,
+    "long": 0.39
+   },
+   "answer_single": 0.1
+  },
+  "fast_from": [
+   170,
+   240
+  ],
+  "notes": "Medium-tempo numbers measured from a hard-bop/post-bop reference style; fast numbers from fast bebop/post-bop trios. One hit per chord under a bar; a second only on a chord of a bar or more, 1.5 beats or more after the first."
+ },
+ "bass": {
+  "velocity": [
+   0.74,
+   0.05
+  ],
+  "two_feel_first_chorus_share": 0.1
+ },
+ "drums": {
+  "ride_note": 41,
+  "ride_skip": 0.67,
+  "hat_on_2_and_4": false,
+  "snare_note": 37,
+  "snare_per_bar": 1.75,
+  "snare_velocity": 0.42,
+  "kick_per_bar": 0.71,
+  "kick_velocity": 0.45,
+  "fill_every": 8,
+  "ending_note": 43
+ }
+}

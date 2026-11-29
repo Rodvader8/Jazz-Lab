@@ -652,7 +652,7 @@ $("#impgo").onclick = async () => {
 // Only offered when the server has styles. The list follows the tune's meter, so
 // a waltz is only offered waltz styles. Until a style is picked by hand, each
 // tune opens on the default style where its meter has it, and on the built-in otherwise.
-const DEFAULT_STYLE = "";
+const DEFAULT_STYLE = "modern_comp";
 let stylePicked = false;
 async function loadStyles(beatsPerBar) {
   let data;

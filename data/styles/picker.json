@@ -1,0 +1,27 @@
+{
+ "groups": [
+  {
+   "label": "Swing",
+   "styles": [
+    {
+     "name": "modern_comp",
+     "tempo": 140,
+     "tempo_min": 70,
+     "tempo_max": 260,
+     "beats_per_bar": 4,
+     "description": "Sparse, displaced comping: rootless voicings that leave beat 1 to the bass, pushes into the next chord, stabs against held chords.",
+     "kit": "Brushes Kit"
+    },
+    {
+     "name": "bright_trio",
+     "tempo": 180,
+     "tempo_min": 100,
+     "tempo_max": 300,
+     "beats_per_bar": 4,
+     "description": "Busier, bluesy piano-trio comping: short hits on 1 and 3 and the and-of-1, crisp ride, snare and kick talking back.",
+     "kit": "Sticks Kit"
+    }
+   ]
+  }
+ ]
+}

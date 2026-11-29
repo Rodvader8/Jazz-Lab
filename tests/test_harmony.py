@@ -88,6 +88,10 @@ class AlternateScales(unittest.TestCase):
         self.assertEqual(H.alternates("G", "7", "C", prior)[0]["scale"], "Mixolydian")
         self.assertEqual(H.alternates("G", "7", "C")[0]["scale"], "Lydian b7")        # harmony alone
 
+def beats_of(song):
+    return [round(c["beat"] + c["beats"], 4) for c in song["chords"] if c.get("root")]
+
+
 @unittest.skipUnless(TUNES.exists(), "needs the starter tunes")
 class Substitutions(unittest.TestCase):
     @classmethod
@@ -96,7 +100,7 @@ class Substitutions(unittest.TestCase):
 
     def test_no_substitution_changes_the_length_or_leaves_a_gap(self):
         checked = 0
-        for song in self.songs[::15]:
+        for song in self.songs:
             opts = H.options(song)
             for strength in (1, 2, 3):
                 new = H.apply(song, H.choose(opts, strength, song["bars"], 4, seed=1))
@@ -111,7 +115,7 @@ class Substitutions(unittest.TestCase):
                     self.assertIn(c["root"], H.NAMES + list(PITCH_CLASS), c["symbol"])
                     self.assertGreater(c["beats"], 0)
                 checked += 1
-        self.assertGreater(checked, 200)
+        self.assertGreater(checked, 30)
 
     def test_choosing_is_repeatable_and_never_overlaps(self):
         song = self.songs[0]
@@ -127,7 +131,7 @@ class Substitutions(unittest.TestCase):
                 self.assertFalse(x & y)
 
     def test_stronger_settings_change_more_and_never_use_a_stronger_rule_than_allowed(self):
-        song = next(s for s in self.songs if s["title"] == "ALL THE THINGS YOU ARE")
+        song = next(s for s in self.songs if s["title"] == "Rhythm Changes")
         opts = H.options(song)
         sizes = [len(H.choose(opts, k, song["bars"], 4, 1)) for k in (1, 2, 3)]
         self.assertLess(sizes[0], sizes[2])
