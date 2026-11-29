@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+envs/*/.venv/
+.venv/
+uv.lock
+projects/
+instruments/samples/
+data/imported/
+instruments/multi_sampler/User *
+CLAUDE.md
+AGENTS.md
+.claude/

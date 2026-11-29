@@ -1,0 +1,14 @@
+[package]
+name = "jazz-lab-player"
+version = "0.1.0"
+edition = "2024"
+description = "Headless audio engine for Jazz Lab. Plays a Pengo project, driven over stdin."
+
+[dependencies]
+# Pengo's engine, copied into this repo so Jazz Lab builds and runs without
+# Pengo installed. See engine/README.md for where it came from.
+pengo = { path = "../engine" }
+
+[[bin]]
+name = "jazz-lab-player"
+path = "src/main.rs"

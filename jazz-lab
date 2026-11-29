@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# Start Jazz Lab in the foreground, for development. The desktop launcher uses
+# app/jazz-lab-launch instead, which detaches and opens a browser.
+set -euo pipefail
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+PORT="${JAZZ_LAB_PORT:-8744}"
+echo "Jazz Lab -> http://127.0.0.1:${PORT}"
+# install.sh makes .venv; a uv environment in envs/app works too.
+if [ -x "$HERE/.venv/bin/uvicorn" ]; then RUN=("$HERE/.venv/bin/uvicorn")
+else RUN=("$HOME/.local/bin/uv" run --project "$HERE/envs/app" uvicorn); fi
+exec "${RUN[@]}" app.main:app --host 127.0.0.1 --port "$PORT" --app-dir "$HERE"

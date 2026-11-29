@@ -1,0 +1,11 @@
+Jazz Lab
+Copyright 2026 Rod Fernandez
+
+Built by Rod Fernandez with Claude Code.
+https://rodfernandezdesign.com
+
+This product includes software developed by others:
+
+  vst3-host, by Helge Sverre, under the MIT License.
+  https://github.com/HelgeSverre/rust-vst3-host
+  See engine/vendor/vst3-host/LICENSE.

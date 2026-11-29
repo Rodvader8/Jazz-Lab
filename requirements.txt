@@ -1,0 +1,6 @@
+# What the app server needs. The tools and the tune builder use only the
+# standard library. install.sh makes a .venv from this; envs/app (uv) still works.
+fastapi>=0.115
+uvicorn[standard]>=0.32
+numpy>=1.26
+pyguitarpro>=0.10

@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Jazz Lab
+GenericName=Jazz Practice
+Comment=Learn jazz standards: read the changes and play along
+Exec=jazz-lab-launch
+Icon=jazz-lab
+Terminal=false
+Categories=AudioVideo;Audio;Music;Education;
+Keywords=jazz;standards;changes;chords;practice;improvisation;guitar;piano;
+StartupNotify=true
+SingleMainWindow=true

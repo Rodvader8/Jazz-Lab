@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+# Put Jazz Lab in the applications menu and the dash, with its icon.
+#
+# Three separate steps, and missing any one leaves it half-installed: the
+# .desktop file reaches the app grid, the icons have to live in the hicolor
+# theme for the grid to draw anything, and the dash needs its own gsettings
+# list edited because a .desktop file alone never reaches it.
+set -euo pipefail
+HERE="$(cd "$(dirname "$(readlink -f "${BASH_SOURCE[0]}")")" && pwd)"
+APPS="$HOME/.local/share/applications"
+ICONS="$HOME/.local/share/icons/hicolor"
+
+mkdir -p "$APPS"
+sed "s|^Exec=.*|Exec=$HERE/jazz-lab-launch|" "$HERE/jazz-lab.desktop" \
+    > "$APPS/jazz-lab.desktop"
+chmod +x "$APPS/jazz-lab.desktop"
+
+for sz in 16 24 32 48 64 128 256; do
+    mkdir -p "$ICONS/${sz}x${sz}/apps"
+    cp "$HERE/icon/jazz-lab-${sz}.png" "$ICONS/${sz}x${sz}/apps/jazz-lab.png"
+done
+mkdir -p "$ICONS/scalable/apps"
+cp "$HERE/icon/jazz-lab.svg" "$ICONS/scalable/apps/jazz-lab.svg"
+
+update-desktop-database "$APPS" 2>/dev/null || true
+gtk-update-icon-cache -f -t "$ICONS" 2>/dev/null || true
+gio set "$APPS/jazz-lab.desktop" metadata::trusted true 2>/dev/null || true
+
+if command -v gsettings >/dev/null; then
+    cur=$(gsettings get org.gnome.shell favorite-apps)
+    if ! printf '%s' "$cur" | grep -q jazz-lab.desktop; then
+        gsettings set org.gnome.shell favorite-apps \
+            "$(printf '%s' "$cur" | sed "s|]$|, 'jazz-lab.desktop']|")"
+    fi
+fi
+echo "Installed. Look for Jazz Lab in the app grid and pinned to the dash."
