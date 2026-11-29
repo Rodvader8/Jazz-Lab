@@ -43,6 +43,24 @@
      "beats_per_bar": 4,
      "description": "Straight-eighth bossa: nylon guitar with the thumb on the beats and chords on the off-beats, root-and-fifth bass, cross-stick clave, hi-hat eighths.",
      "kit": "Sticks Kit"
+    },
+    {
+     "name": "samba",
+     "tempo": 200,
+     "tempo_min": 150,
+     "tempo_max": 280,
+     "beats_per_bar": 4,
+     "description": "Samba felt in half: nylon guitar playing the partido alto (the next chord pushed in on the and-of-4) over a root-fifth thumb, bass and kick on 1 and 3 with pickups, cross-stick clave, surdo, tamborim and agogo, the eighths on tambourine.",
+     "kit": "Sticks Kit"
+    },
+    {
+     "name": "samba_hihat",
+     "tempo": 200,
+     "tempo_min": 150,
+     "tempo_max": 280,
+     "beats_per_bar": 4,
+     "description": "Samba felt in half: nylon guitar playing the partido alto (the next chord pushed in on the and-of-4) over a root-fifth thumb, bass and kick on 1 and 3 with pickups, cross-stick clave, surdo, shaker, tamborim and agogo, the eighths on the hi-hat.",
+     "kit": "Sticks Kit"
     }
    ]
   }

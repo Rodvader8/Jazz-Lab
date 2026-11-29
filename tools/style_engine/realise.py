@@ -188,7 +188,10 @@ class Realiser:
             seq += [(ch | {"beat": ch["beat"] + offset}, busy) for ch in chart["chords"]]
             if self.s.get("feel") == "even":
                 parts["bass"] += self.bass_even(chart, offset)
-                parts["drums"] += self.drums_even(total, offset)
+                parts["drums"] += self.drums_even(total, offset, self.s["drums"]["patterns"])
+                if "perc" in self.s:
+                    parts.setdefault("perc", [])
+                    parts["perc"] += self.drums_even(total, offset, self.s["perc"]["patterns"])
             else:
                 parts["bass"] += self.bass(chart, offset, c, bpb)
                 parts["drums"] += self.drums(total, offset, bpb)
@@ -202,7 +205,7 @@ class Realiser:
         if ending:
             parts_end = self.ending(chart, end, bpb)
             for k in parts:
-                parts[k] += parts_end[k]
+                parts[k] += parts_end.get(k, [])
             end += 2 * bpb
         # Which chord each comping hit voices, as (time, the chord's start): for tests.
         return {"parts": parts, "total_beats": end, "style": self.s["name"], "hits": hit_log}
@@ -453,13 +456,16 @@ class Realiser:
             if cyc % max(1, gs["phrase_bars"] // 2) == 0:
                 figure = self.rng.choices(names, [figures[n]["weight"] for n in names])[0]
             chords_on = set(figures[figure]["slots"])
+            thumbs = figures[figure].get("thumb", gs["thumb"])
             for slot in range(32):
                 t = cyc * 8 + slot / 4
                 if t >= total:
                     break
-                thumb = gs["thumb"].get(str(slot))
+                thumb = thumbs.get(str(slot))
                 if thumb and self.rng.random() < gs["thumb_prob"]:
                     chord = self._sounding(chords, t)
+                    if thumb.get("next") and self._sounding(chords, t + 0.5) is not chord:
+                        chord = self._sounding(chords, t + 0.5)      # the bass pushes the next root in
                     key = self._tone(chord, thumb["tones"], thumb_last, tlo, thi)
                     thumb_last = key
                     notes.append({"key": key, "start": round(t, 4), "length": thumb["length"],
@@ -471,9 +477,16 @@ class Realiser:
                         chord = nxt
                     keys = place(chord, gs.get("voicing", "close3"), previous, gs["top_note"], low, high)
                     previous = keys
+                    if slot in figures[figure].get("accent", []):
+                        # The accent is the higher part of the chord: a chord tone just above the top.
+                        above = [k for k in range(keys[-1] + 2, keys[-1] + 7) if k % 12 in pitches(chord)["chord_pcs"]]
+                        if above:
+                            keys = keys + [above[0]]
                     gap = min([x for x in chords_on if x > slot] or [32 + min(chords_on)]) - slot
                     length = min(self.rng.uniform(*gs["chord_length"]), gap / 4 - 0.05)
                     vel = round(self.rng.uniform(*gs["chord_velocity"]), 3)
+                    if slot in figures[figure].get("accent", []):
+                        vel = min(1.0, vel + 0.12)
                     for k in keys:
                         notes.append({"key": int(k), "start": round(t, 4), "length": round(length, 3), "velocity": vel})
         return notes
@@ -500,16 +513,18 @@ class Realiser:
                               "velocity": round(self.rng.uniform(*bs["velocity_range"]), 3)})
         return notes
 
-    def drums_even(self, total: float, offset: float) -> list[dict]:
+    def drums_even(self, total: float, offset: float, patterns: list[dict]) -> list[dict]:
         notes = []
-        for layer in self.s["drums"]["patterns"]:
+        for layer in patterns:
             for cyc in range(int(math.ceil(total / 8))):
                 for slot, prob in enumerate(layer["slots"]):
                     t = cyc * 8 + slot / 4
                     if t >= total or self.rng.random() >= prob:
                         continue
                     lo, hi = layer.get("velocity", [0.5, 0.7])
-                    if slot % 4 == 0:
+                    if slot in layer.get("accent", []):
+                        lo, hi = lo + 0.2, hi + 0.2
+                    elif slot % 4 == 0:
                         lo, hi = lo + 0.05, hi + 0.05
                     notes.append({"key": layer["note"], "start": round(offset + t, 4), "length": 0.3,
                                   "velocity": round(min(1.0, self.rng.uniform(lo, hi)), 3)})
@@ -604,10 +619,10 @@ def to_project(result: dict, tempo: float | None = None, patches: dict | None = 
     style = load_style(result["style"])
     total = result["total_beats"]
     rack, conns, tracks = [], [], []
-    order = [p for p in ("piano", "bass", "drums") if p in result["parts"]]
+    order = [p for p in ("piano", "bass", "drums", "perc") if p in result["parts"]]
     for i, part in enumerate(order):
         instrument = (patches or {}).get(part) or style["instruments"][part]
-        folder = "drum_sampler" if part == "drums" else "multi_sampler"
+        folder = "drum_sampler" if part in ("drums", "perc") else "multi_sampler"
         dev = i + 1
         label = style.get("labels", {}).get(part, part.title())
         rack.append(B.device(dev, B.load_patch(f"{folder}/{instrument}.orpt"), f"{label} ({instrument})"))
@@ -632,7 +647,7 @@ def to_project(result: dict, tempo: float | None = None, patches: dict | None = 
         "time_sig_num": style.get("beats_per_bar", 4), "time_sig_denom": 4,
         "loop_enabled": True, "loop_start_beats": 0.0, "loop_end_beats": total,
         "click_enabled": False,
-        "mixer_levels": style.get("mix", [0.8, 0.85, 0.75]) + [0.8] * (B.MIXER_CHANNELS - 3),
+        "mixer_levels": (style.get("mix", [0.8, 0.85, 0.75]) + [0.8] * B.MIXER_CHANNELS)[:B.MIXER_CHANNELS],
         "mixer_pans": [0.0] * B.MIXER_CHANNELS,
         "mixer_mutes": [False] * B.MIXER_CHANNELS,
         "mixer_solos": [False] * B.MIXER_CHANNELS,

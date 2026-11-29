@@ -2,5 +2,7 @@
  "modern_comp": "Modern Comp",
  "bright_trio": "Bright Trio",
  "organ_trio": "Organ Trio",
- "bossa_nova": "Bossa Nova"
+ "bossa_nova": "Bossa Nova",
+ "samba": "Samba (tambourine)",
+ "samba_hihat": "Samba (hi-hat)"
 }
