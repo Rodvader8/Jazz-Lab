@@ -20,6 +20,15 @@
      "beats_per_bar": 4,
      "description": "Busier, bluesy piano-trio comping: short hits on 1 and 3 and the and-of-1, crisp ride, snare and kick talking back.",
      "kit": "Sticks Kit"
+    },
+    {
+     "name": "organ_trio",
+     "tempo": 150,
+     "tempo_min": 80,
+     "tempo_max": 260,
+     "beats_per_bar": 4,
+     "description": "Organ, bass and drums: held and pushed organ chords with answering fills, the left hand walking, hi-hat time and a snare that leans on 4.",
+     "kit": "Sticks Kit"
     }
    ]
   }

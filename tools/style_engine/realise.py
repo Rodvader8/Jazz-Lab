@@ -98,8 +98,23 @@ ROOTED = {"maj": [0, 11, 16], "dom": [0, 10, 16], "min": [0, 10, 15], "half": [0
           "dim": [0, 9, 15], "six": [0, 9, 16], "min6": [0, 9, 15], "sus": [0, 10, 17]}
 
 
+# Three close notes, the way an organist comps: thirds and fourths stacked, the
+# root left to the bass. Two positions each.
+CLOSE3 = {
+    "maj": ([4, 7, 11], [11, 14, 16]), "dom": ([4, 9, 10], [10, 14, 16]),
+    "min": ([3, 7, 10], [10, 14, 15]), "half": ([3, 6, 10], [10, 15, 18]),
+    "dim": ([3, 6, 9], [9, 15, 18]), "six": ([4, 9, 14], [9, 14, 16]),
+    "min6": ([3, 9, 14], [9, 14, 15]), "sus": ([5, 10, 14], [10, 14, 17]),
+}
+CLOSE3_ALT = {"7b9": ([4, 10, 13], [10, 13, 16]), "7#9": ([4, 10, 15], [10, 15, 16]),
+              "7alt": ([4, 10, 15], [10, 15, 20]), "7#11": ([4, 10, 18], [10, 16, 18]),
+              "7#5": ([4, 8, 10], [10, 16, 20]), "7b5": ([4, 6, 10], [10, 16, 18])}
+
+
 def shapes(chord: dict, kind: str) -> list[list[int]]:
     fam = family(chord["quality"])
+    if kind == "close3":
+        return list(CLOSE3_ALT.get(chord["quality"], CLOSE3[fam]))
     if kind == "shell":
         return [SHELLS[fam]]
     if kind == "rooted":
@@ -308,7 +323,7 @@ class Realiser:
     def bass(self, chart: dict, offset: float, chorus: int, bpb: int) -> list[dict]:
         bs = self.s["bass"]
         chords = chart["chords"]
-        walk = B.walking_bass(chords, bpb)
+        walk = self.jazz_walk(chords, bs) if bs.get("walk") == "chromatic" else B.walking_bass(chords, bpb)
         two_feel_until = chart["total"] * bs.get("two_feel_first_chorus_share", 0) if chorus == 0 else 0
         out = []
         for n in walk:
@@ -322,6 +337,79 @@ class Realiser:
             out.append(n | {"start": n["start"] + offset, "velocity": round(vel, 3)})
         return out
 
+    def jazz_walk(self, chords: list[dict], bs: dict) -> list[dict]:
+        """A walking line the way a bass player builds one: a chord tone on the strong
+        beats (the root on the change, then the third, fifth or seventh), a passing note
+        between them (a scale step, or a chromatic one where the gap is a whole tone),
+        and the last beat leading into the next chord by a semitone, a scale step or
+        its fifth. Now and then a ghosted triplet pickup."""
+        low, high = bs.get("range", [B.BASS_LOW, B.BASS_HIGH])
+        a = bs.get("approach", {"below": 0.35, "above": 0.30, "step": 0.2, "fifth": 0.15})
+        notes, prev, direction = [], None, 1
+        for i, chord in enumerate(chords):
+            nxt = chords[i + 1] if i + 1 < len(chords) else chords[0]
+            root = B.PITCH[chord["root"]]
+            p = pitches(chord)
+            scale = set(p["scale_pcs"] or p["chord_pcs"])
+            tones = [pc for pc in p["chord_pcs"] if pc != root]
+            first_pc = root if self.rng.random() > bs.get("third_on_change", 0.1) or not tones else tones[0]
+            start = B.near(first_pc, prev if prev is not None else (low + high) // 2, low, high)
+            count = max(1, int(round(chord["beats"])))
+            line = [None] * count
+            line[0] = start
+            # Strong beats: chord tones, moving in one direction and turning at the edges.
+            here = start
+            for k in range(2, count - 1, 2):
+                cands = sorted({B.near(pc, here + direction * 4, low, high) for pc in [root, *tones]} - {here})
+                ahead = [c for c in cands if (c - here) * direction > 0 and abs(c - here) <= 7]
+                pick = min(ahead, key=lambda c: abs(c - here)) if ahead else None
+                if pick is None:
+                    direction = -direction
+                    ahead = [c for c in cands if (c - here) * direction > 0 and abs(c - here) <= 7]
+                    pick = min(ahead, key=lambda c: abs(c - here)) if ahead else here
+                line[k] = pick
+                here = pick
+            # The last beat leads into the next chord.
+            if count > 1:
+                last_strong = next(x for x in reversed(line) if x is not None)
+                target = B.near(B.PITCH[nxt["root"]], last_strong, low, high)
+                r = self.rng.random()
+                if r < a["below"]:
+                    lead = target - 1
+                elif r < a["below"] + a["above"]:
+                    lead = target + 1
+                elif r < a["below"] + a["above"] + a["step"]:
+                    near_scale = [n for n in (target - 2, target + 2, target - 1, target + 1) if n % 12 in scale]
+                    lead = near_scale[0] if near_scale else target - 1
+                else:
+                    lead = B.near((B.PITCH[nxt["root"]] + 7) % 12, last_strong, low, high)
+                if line[count - 1] is None:
+                    line[count - 1] = lead
+            # Weak beats: passing notes between their neighbours.
+            for k in range(1, count):
+                if line[k] is not None:
+                    continue
+                before = line[k - 1]
+                after = line[k + 1] if k + 1 < count and line[k + 1] is not None else before
+                gap = after - before
+                if abs(gap) == 2 and self.rng.random() < bs.get("chromatic_passing", 0.35):
+                    line[k] = before + gap // 2
+                else:
+                    between = [n for n in range(min(before, after) + 1, max(before, after)) if n % 12 in scale]
+                    if between:
+                        line[k] = between[len(between) // 2]
+                    else:                       # neighbours a semitone or less apart: step away and back
+                        away = [n for n in (before + 2, before - 2, before + 1, before - 1) if n % 12 in scale and low <= n <= high]
+                        line[k] = away[0] if away else before
+            for k, key in enumerate(line):
+                t = chord["beat"] + k
+                notes.append({"key": int(key), "start": t, "length": 0.9, "velocity": 0.72})
+                if k + 1 < len(line) and self.rng.random() < bs.get("pickup", 0.0):
+                    notes[-1]["length"] = 0.6           # a ghosted triplet pickup, the note again
+                    notes.append({"key": int(key), "start": t + B.SWING, "length": 0.25, "velocity": 0.5})
+            prev = line[-1]
+        return notes
+
     # -- drums --
 
     def drums(self, total: float, offset: float, bpb: int) -> list[dict]:
@@ -331,7 +419,9 @@ class Realiser:
         bars = int(total // bpb)
         for bar in range(bars):
             t0 = offset + bar * bpb
-            for beat in range(bpb):
+            if "time" in ds:
+                notes += self._time(ds["time"], t0, bpb)
+            for beat in range(bpb if "time" not in ds else 0):
                 t = t0 + beat
                 notes.append({"key": ds["ride_note"], "start": t, "length": 0.5,
                               "velocity": round(self.rng.uniform(0.62, 0.72) + (0.06 if beat % 2 else 0), 3)})
@@ -342,11 +432,17 @@ class Realiser:
                 if beat in skip_beats and ds["hat_on_2_and_4"]:
                     notes.append({"key": HAT_PEDAL, "start": t, "length": 0.25, "velocity": 0.62})
             # Snare and kick comping: light, on the off-beats, a few a bar.
-            for key, rate, vel in ((ds["snare_note"], ds["snare_per_bar"], ds["snare_velocity"]),
-                                   (KICK, ds["kick_per_bar"], ds["kick_velocity"])):
+            for key, rate, vel, where in ((ds["snare_note"], ds["snare_per_bar"], ds["snare_velocity"], ds.get("snare_slots")),
+                                          (KICK, ds["kick_per_bar"], ds["kick_velocity"], ds.get("kick_slots"))):
                 for _ in range(self._poisson(rate)):
-                    beat = self.rng.randrange(bpb)
-                    at = beat + (swing if self.rng.random() < 0.7 else 0)
+                    if where:                                  # placed by the style's own slot weights
+                        slot = self.rng.choices(range(len(where)), where)[0]
+                        at = (slot // 3) + (slot % 3) / 3
+                        if at >= bpb:
+                            continue
+                    else:
+                        beat = self.rng.randrange(bpb)
+                        at = beat + (swing if self.rng.random() < 0.7 else 0)
                     notes.append({"key": key, "start": round(t0 + at, 4), "length": 0.25,
                                   "velocity": round(self.rng.uniform(vel - 0.08, vel + 0.08), 3)})
             # A short fill at the end of every eighth bar.
@@ -355,6 +451,22 @@ class Realiser:
                     notes.append({"key": ds["snare_note"], "start": round(t0 + at, 4), "length": 0.2,
                                   "velocity": round(0.45 + 0.08 * k, 3)})
         return notes
+
+    def _time(self, layers: list[dict], t0: float, bpb: int) -> list[dict]:
+        """Time-keeping layers: each plays its beats with a probability, and the swung
+        skip note after some of them ("ding, ding-a")."""
+        out = []
+        for layer in layers:
+            for beat in layer["beats"]:
+                if beat >= bpb or self.rng.random() >= layer.get("prob", 1.0):
+                    continue
+                lo, hi = layer.get("velocity", [0.6, 0.7])
+                out.append({"key": layer["note"], "start": t0 + beat, "length": 0.4,
+                            "velocity": round(self.rng.uniform(lo, hi), 3)})
+                if self.rng.random() < layer.get("skip", 0.0):
+                    out.append({"key": layer["note"], "start": t0 + beat + B.SWING, "length": 0.3,
+                                "velocity": round(self.rng.uniform(lo - 0.12, hi - 0.12), 3)})
+        return out
 
     def _poisson(self, rate: float) -> int:
         limit, k, p = math.exp(-rate), 0, 1.0
