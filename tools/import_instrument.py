@@ -75,7 +75,7 @@ def correct_pitch(patch: dict) -> tuple[str, int]:
     """Measure what the samples sound like against their names and relabel the
     roots to match. Returns (what happened, semitones shifted)."""
     try:
-        import build_library as bl
+        import pitch as bl  # needs numpy
     except ImportError:
         return "not checked: numpy is not installed", 0
     off, _n = bl.measured_offset(patch)

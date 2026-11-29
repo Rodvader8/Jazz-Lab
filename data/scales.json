@@ -1,0 +1,1064 @@
+{
+ "Aeolian": {
+  "degrees": [
+   "1",
+   "2",
+   "b3",
+   "4",
+   "5",
+   "b6",
+   "b7"
+  ],
+  "semitones": [
+   0,
+   2,
+   3,
+   5,
+   7,
+   8,
+   10
+  ],
+  "intervals": [
+   "W",
+   "H",
+   "W",
+   "W",
+   "H",
+   "W",
+   "W"
+  ],
+  "notes": 7,
+  "aliases": [
+   "Aeolian",
+   "Natural Minor"
+  ]
+ },
+ "Altered": {
+  "degrees": [
+   "1",
+   "b2",
+   "#2",
+   "3",
+   "b5",
+   "b6",
+   "b7"
+  ],
+  "semitones": [
+   0,
+   1,
+   3,
+   4,
+   6,
+   8,
+   10
+  ],
+  "intervals": [
+   "H",
+   "W",
+   "H",
+   "W",
+   "W",
+   "W",
+   "W"
+  ],
+  "notes": 7,
+  "aliases": [
+   "Altered",
+   "Super Locrian",
+   "Altered Dominant"
+  ]
+ },
+ "Altered bb7": {
+  "degrees": [
+   "1",
+   "b2",
+   "b3",
+   "b4",
+   "b5",
+   "b6",
+   "bb7"
+  ],
+  "semitones": [
+   0,
+   1,
+   3,
+   4,
+   6,
+   8,
+   9
+  ],
+  "intervals": [
+   "H",
+   "W",
+   "H",
+   "W",
+   "W",
+   "H",
+   "W+H"
+  ],
+  "notes": 7,
+  "aliases": [
+   "Altered bb7",
+   "Locrian bb7",
+   "Ultralocrian"
+  ]
+ },
+ "Augmented": {
+  "degrees": [
+   "1",
+   "b3",
+   "3",
+   "5",
+   "b6",
+   "7"
+  ],
+  "semitones": [
+   0,
+   3,
+   4,
+   7,
+   8,
+   11
+  ],
+  "intervals": [
+   "W+H",
+   "H",
+   "W+H",
+   "H",
+   "W+H",
+   "H"
+  ],
+  "notes": 6,
+  "aliases": [
+   "Augmented",
+   "Hexatonic Augmented"
+  ]
+ },
+ "Bebop Dominant": {
+  "degrees": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "b7",
+   "7"
+  ],
+  "semitones": [
+   0,
+   2,
+   4,
+   5,
+   7,
+   9,
+   10,
+   11
+  ],
+  "intervals": [
+   "W",
+   "W",
+   "H",
+   "W",
+   "W",
+   "H",
+   "H",
+   "H"
+  ],
+  "notes": 8,
+  "aliases": [
+   "Bebop Dominant",
+   "Mixolydian Bebop"
+  ]
+ },
+ "Blues": {
+  "degrees": [
+   "1",
+   "b3",
+   "4",
+   "#4",
+   "5",
+   "b7"
+  ],
+  "semitones": [
+   0,
+   3,
+   5,
+   6,
+   7,
+   10
+  ],
+  "intervals": [
+   "W+H",
+   "W",
+   "H",
+   "H",
+   "W+H",
+   "W"
+  ],
+  "notes": 6,
+  "aliases": [
+   "Blues",
+   "Minor Blues"
+  ]
+ },
+ "Diminished": {
+  "degrees": [
+   "1",
+   "2",
+   "b3",
+   "4",
+   "#4",
+   "b6",
+   "6",
+   "7"
+  ],
+  "semitones": [
+   0,
+   2,
+   3,
+   5,
+   6,
+   8,
+   9,
+   11
+  ],
+  "intervals": [
+   "W",
+   "H",
+   "W",
+   "H",
+   "W",
+   "H",
+   "W",
+   "H"
+  ],
+  "notes": 8,
+  "aliases": [
+   "Diminished",
+   "Whole-Half Diminished"
+  ]
+ },
+ "Dorian": {
+  "degrees": [
+   "1",
+   "2",
+   "b3",
+   "4",
+   "5",
+   "6",
+   "b7"
+  ],
+  "semitones": [
+   0,
+   2,
+   3,
+   5,
+   7,
+   9,
+   10
+  ],
+  "intervals": [
+   "W",
+   "H",
+   "W",
+   "W",
+   "W",
+   "H",
+   "W"
+  ],
+  "notes": 7,
+  "aliases": [
+   "Dorian"
+  ]
+ },
+ "Dorian #4": {
+  "degrees": [
+   "1",
+   "2",
+   "b3",
+   "#4",
+   "5",
+   "6",
+   "b7"
+  ],
+  "semitones": [
+   0,
+   2,
+   3,
+   6,
+   7,
+   9,
+   10
+  ],
+  "intervals": [
+   "W",
+   "H",
+   "W+H",
+   "H",
+   "W",
+   "H",
+   "W"
+  ],
+  "notes": 7,
+  "aliases": [
+   "Dorian #4",
+   "Ukrainian Dorian"
+  ]
+ },
+ "Dorian b2": {
+  "degrees": [
+   "1",
+   "b2",
+   "b3",
+   "4",
+   "5",
+   "6",
+   "b7"
+  ],
+  "semitones": [
+   0,
+   1,
+   3,
+   5,
+   7,
+   9,
+   10
+  ],
+  "intervals": [
+   "H",
+   "W",
+   "W",
+   "W",
+   "W",
+   "H",
+   "W"
+  ],
+  "notes": 7,
+  "aliases": [
+   "Dorian b2",
+   "Phrygian #6"
+  ]
+ },
+ "Half-Whole Diminished": {
+  "degrees": [
+   "1",
+   "b2",
+   "#2",
+   "3",
+   "#4",
+   "5",
+   "6",
+   "b7"
+  ],
+  "semitones": [
+   0,
+   1,
+   3,
+   4,
+   6,
+   7,
+   9,
+   10
+  ],
+  "intervals": [
+   "H",
+   "W",
+   "H",
+   "W",
+   "H",
+   "W",
+   "H",
+   "W"
+  ],
+  "notes": 8,
+  "aliases": [
+   "Half-Whole Diminished",
+   "Dominant Diminished",
+   "Octatonic"
+  ]
+ },
+ "Harmonic Minor": {
+  "degrees": [
+   "1",
+   "2",
+   "b3",
+   "4",
+   "5",
+   "b6",
+   "7"
+  ],
+  "semitones": [
+   0,
+   2,
+   3,
+   5,
+   7,
+   8,
+   11
+  ],
+  "intervals": [
+   "W",
+   "H",
+   "W",
+   "W",
+   "H",
+   "W+H",
+   "H"
+  ],
+  "notes": 7,
+  "aliases": [
+   "Harmonic Minor"
+  ]
+ },
+ "Ionian": {
+  "degrees": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "semitones": [
+   0,
+   2,
+   4,
+   5,
+   7,
+   9,
+   11
+  ],
+  "intervals": [
+   "W",
+   "W",
+   "H",
+   "W",
+   "W",
+   "W",
+   "H"
+  ],
+  "notes": 7,
+  "aliases": [
+   "Ionian",
+   "Major"
+  ]
+ },
+ "Ionian #5": {
+  "degrees": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "#5",
+   "6",
+   "7"
+  ],
+  "semitones": [
+   0,
+   2,
+   4,
+   5,
+   8,
+   9,
+   11
+  ],
+  "intervals": [
+   "W",
+   "W",
+   "H",
+   "W+H",
+   "H",
+   "W",
+   "H"
+  ],
+  "notes": 7,
+  "aliases": [
+   "Ionian #5",
+   "Ionian Augmented"
+  ]
+ },
+ "Locrian": {
+  "degrees": [
+   "1",
+   "b2",
+   "b3",
+   "4",
+   "b5",
+   "b6",
+   "b7"
+  ],
+  "semitones": [
+   0,
+   1,
+   3,
+   5,
+   6,
+   8,
+   10
+  ],
+  "intervals": [
+   "H",
+   "W",
+   "W",
+   "H",
+   "W",
+   "W",
+   "W"
+  ],
+  "notes": 7,
+  "aliases": [
+   "Locrian"
+  ]
+ },
+ "Locrian #2": {
+  "degrees": [
+   "1",
+   "2",
+   "b3",
+   "4",
+   "b5",
+   "b6",
+   "b7"
+  ],
+  "semitones": [
+   0,
+   2,
+   3,
+   5,
+   6,
+   8,
+   10
+  ],
+  "intervals": [
+   "W",
+   "H",
+   "W",
+   "H",
+   "W",
+   "W",
+   "W"
+  ],
+  "notes": 7,
+  "aliases": [
+   "Locrian #2",
+   "Half Diminished",
+   "Locrian n9",
+   "Aeolian b5"
+  ]
+ },
+ "Locrian #6": {
+  "degrees": [
+   "1",
+   "b2",
+   "b3",
+   "4",
+   "b5",
+   "6",
+   "b7"
+  ],
+  "semitones": [
+   0,
+   1,
+   3,
+   5,
+   6,
+   9,
+   10
+  ],
+  "intervals": [
+   "H",
+   "W",
+   "W",
+   "H",
+   "W+H",
+   "H",
+   "W"
+  ],
+  "notes": 7,
+  "aliases": [
+   "Locrian #6",
+   "Locrian n13"
+  ]
+ },
+ "Lydian": {
+  "degrees": [
+   "1",
+   "2",
+   "3",
+   "#4",
+   "5",
+   "6",
+   "7"
+  ],
+  "semitones": [
+   0,
+   2,
+   4,
+   6,
+   7,
+   9,
+   11
+  ],
+  "intervals": [
+   "W",
+   "W",
+   "W",
+   "H",
+   "W",
+   "W",
+   "H"
+  ],
+  "notes": 7,
+  "aliases": [
+   "Lydian"
+  ]
+ },
+ "Lydian #2": {
+  "degrees": [
+   "1",
+   "#2",
+   "3",
+   "#4",
+   "5",
+   "6",
+   "7"
+  ],
+  "semitones": [
+   0,
+   3,
+   4,
+   6,
+   7,
+   9,
+   11
+  ],
+  "intervals": [
+   "W+H",
+   "H",
+   "W",
+   "H",
+   "W",
+   "W",
+   "H"
+  ],
+  "notes": 7,
+  "aliases": [
+   "Lydian #2"
+  ]
+ },
+ "Lydian #5": {
+  "degrees": [
+   "1",
+   "2",
+   "3",
+   "#4",
+   "#5",
+   "6",
+   "7"
+  ],
+  "semitones": [
+   0,
+   2,
+   4,
+   6,
+   8,
+   9,
+   11
+  ],
+  "intervals": [
+   "W",
+   "W",
+   "W",
+   "W",
+   "H",
+   "W",
+   "H"
+  ],
+  "notes": 7,
+  "aliases": [
+   "Lydian #5",
+   "Lydian Augmented"
+  ]
+ },
+ "Lydian b7": {
+  "degrees": [
+   "1",
+   "2",
+   "3",
+   "#4",
+   "5",
+   "6",
+   "b7"
+  ],
+  "semitones": [
+   0,
+   2,
+   4,
+   6,
+   7,
+   9,
+   10
+  ],
+  "intervals": [
+   "W",
+   "W",
+   "W",
+   "H",
+   "W",
+   "H",
+   "W"
+  ],
+  "notes": 7,
+  "aliases": [
+   "Lydian b7",
+   "Lydian Dominant",
+   "Overtone"
+  ]
+ },
+ "Major Blues": {
+  "degrees": [
+   "1",
+   "2",
+   "b3",
+   "3",
+   "5",
+   "6"
+  ],
+  "semitones": [
+   0,
+   2,
+   3,
+   4,
+   7,
+   9
+  ],
+  "intervals": [
+   "W",
+   "H",
+   "H",
+   "W+H",
+   "W",
+   "W+H"
+  ],
+  "notes": 6,
+  "aliases": [
+   "Major Blues"
+  ]
+ },
+ "Major Pentatonic": {
+  "degrees": [
+   "1",
+   "2",
+   "3",
+   "5",
+   "6"
+  ],
+  "semitones": [
+   0,
+   2,
+   4,
+   7,
+   9
+  ],
+  "intervals": [
+   "W",
+   "W",
+   "W+H",
+   "W",
+   "W+H"
+  ],
+  "notes": 5,
+  "aliases": [
+   "Major Pentatonic"
+  ]
+ },
+ "Melodic Minor": {
+  "degrees": [
+   "1",
+   "2",
+   "b3",
+   "4",
+   "5",
+   "6",
+   "7"
+  ],
+  "semitones": [
+   0,
+   2,
+   3,
+   5,
+   7,
+   9,
+   11
+  ],
+  "intervals": [
+   "W",
+   "H",
+   "W",
+   "W",
+   "W",
+   "W",
+   "H"
+  ],
+  "notes": 7,
+  "aliases": [
+   "Melodic Minor",
+   "Jazz Minor"
+  ]
+ },
+ "Minor Pentatonic": {
+  "degrees": [
+   "1",
+   "b3",
+   "4",
+   "5",
+   "b7"
+  ],
+  "semitones": [
+   0,
+   3,
+   5,
+   7,
+   10
+  ],
+  "intervals": [
+   "W+H",
+   "W",
+   "W",
+   "W+H",
+   "W"
+  ],
+  "notes": 5,
+  "aliases": [
+   "Minor Pentatonic"
+  ]
+ },
+ "Mixolydian": {
+  "degrees": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "6",
+   "b7"
+  ],
+  "semitones": [
+   0,
+   2,
+   4,
+   5,
+   7,
+   9,
+   10
+  ],
+  "intervals": [
+   "W",
+   "W",
+   "H",
+   "W",
+   "W",
+   "H",
+   "W"
+  ],
+  "notes": 7,
+  "aliases": [
+   "Mixolydian"
+  ]
+ },
+ "Mixolydian b13": {
+  "degrees": [
+   "1",
+   "2",
+   "3",
+   "4",
+   "5",
+   "b6",
+   "b7"
+  ],
+  "semitones": [
+   0,
+   2,
+   4,
+   5,
+   7,
+   8,
+   10
+  ],
+  "intervals": [
+   "W",
+   "W",
+   "H",
+   "W",
+   "H",
+   "W",
+   "W"
+  ],
+  "notes": 7,
+  "aliases": [
+   "Mixolydian b13",
+   "Aeolian Dominant"
+  ]
+ },
+ "Mixolydian sus": {
+  "degrees": [
+   "1",
+   "2",
+   "4",
+   "5",
+   "6",
+   "b7"
+  ],
+  "semitones": [
+   0,
+   2,
+   5,
+   7,
+   9,
+   10
+  ],
+  "intervals": [
+   "W",
+   "W+H",
+   "W",
+   "W",
+   "H",
+   "W"
+  ],
+  "notes": 6,
+  "aliases": [
+   "Mixolydian sus",
+   "Mixolydian Omit 3"
+  ]
+ },
+ "Phrygian": {
+  "degrees": [
+   "1",
+   "b2",
+   "b3",
+   "4",
+   "5",
+   "b6",
+   "b7"
+  ],
+  "semitones": [
+   0,
+   1,
+   3,
+   5,
+   7,
+   8,
+   10
+  ],
+  "intervals": [
+   "H",
+   "W",
+   "W",
+   "W",
+   "H",
+   "W",
+   "W"
+  ],
+  "notes": 7,
+  "aliases": [
+   "Phrygian"
+  ]
+ },
+ "Phrygian Dominant": {
+  "degrees": [
+   "1",
+   "b2",
+   "3",
+   "4",
+   "5",
+   "b6",
+   "b7"
+  ],
+  "semitones": [
+   0,
+   1,
+   4,
+   5,
+   7,
+   8,
+   10
+  ],
+  "intervals": [
+   "H",
+   "W+H",
+   "H",
+   "W",
+   "H",
+   "W",
+   "W"
+  ],
+  "notes": 7,
+  "aliases": [
+   "Phrygian Dominant",
+   "Mixolydian b9 b13"
+  ]
+ },
+ "Phrygian sus": {
+  "degrees": [
+   "1",
+   "b2",
+   "4",
+   "5",
+   "b6",
+   "b7"
+  ],
+  "semitones": [
+   0,
+   1,
+   5,
+   7,
+   8,
+   10
+  ],
+  "intervals": [
+   "H",
+   "2W",
+   "W",
+   "H",
+   "W",
+   "W"
+  ],
+  "notes": 6,
+  "aliases": [
+   "Phrygian sus",
+   "Phrygian Omit 3"
+  ]
+ },
+ "Whole Tone": {
+  "degrees": [
+   "1",
+   "2",
+   "3",
+   "#4",
+   "b6",
+   "b7"
+  ],
+  "semitones": [
+   0,
+   2,
+   4,
+   6,
+   8,
+   10
+  ],
+  "intervals": [
+   "W",
+   "W",
+   "W",
+   "W",
+   "W",
+   "W"
+  ],
+  "notes": 6,
+  "aliases": [
+   "Whole Tone"
+  ]
+ }
+}

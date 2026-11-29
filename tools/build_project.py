@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Turn a decoded standard into a Pengo project you can play along to.
 
-Writes an .orsn holding a Rhodes comping the changes, a walking bass, and a
+Writes an .orsn holding an electric piano comping the changes, a walking bass, and a
 swung ride. Pengo then plays it with a live tempo control and an editable loop
 region, which is what practice actually needs - a rendered WAV is fixed the
 moment it is written.
@@ -49,7 +49,7 @@ PITCH = {"C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "Fb": 4,
          "F": 5, "E#": 5, "F#": 6, "Gb": 6, "G": 7, "G#": 8, "Ab": 8, "A": 9,
          "A#": 10, "Bb": 10, "B": 11, "Cb": 11}
 
-# Jazz Kit channel order is the note map: TRIGGER_NOTE_BASE is 36.
+# The jazz kits' channel order is the note map: TRIGGER_NOTE_BASE is 36.
 KICK, SNARE, BRUSH_SNARE, HAT_PEDAL, HAT_CLOSED, RIDE, RIDE_BELL, BRUSH_RIDE = range(36, 44)
 
 SWING = 2 / 3      # where the upbeat falls inside a swung beat
@@ -564,11 +564,11 @@ def build(song: dict, tempo: float) -> dict:
 
     rack_devices, connections, tracks = [], [], []
     parts = [
-        ("Rhodes", "multi_sampler/Fender Rhodes - Stage.orpt",
+        ("Piano", "multi_sampler/Electric Piano.orpt",
          comping(chords, beats_per_bar)),
-        ("Bass", "multi_sampler/Electric Bass - Finger.orpt",
+        ("Bass", "multi_sampler/Upright Bass.orpt",
          walking_bass(chords, beats_per_bar)),
-        ("Drums", "drum_sampler/Jazz Kit.orpt",
+        ("Drums", "drum_sampler/Brushes Kit.orpt",
          drum_pattern(total_beats, beats_per_bar)),
     ]
     for index, (name, patch_file, notes) in enumerate(parts):

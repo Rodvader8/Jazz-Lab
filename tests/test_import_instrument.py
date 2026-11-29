@@ -123,7 +123,7 @@ class ImportInstrument(unittest.TestCase):
         self.assertEqual(sorted(int(patch["params"][i * 6 + 2]) for i in range(5)), sorted(NOTES.values()))
 
     def test_without_numpy_it_still_builds_and_says_the_pitch_was_not_checked(self) -> None:
-        with mock.patch.dict(sys.modules, {"build_library": None}):
+        with mock.patch.dict(sys.modules, {"pitch": None}):
             r = II.import_folder(self.folder(name="NoNumpy"))
         self.assertTrue(r["pitch"].startswith("not checked"), r["pitch"])
 

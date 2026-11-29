@@ -9,3 +9,24 @@ This product includes software developed by others:
   vst3-host, by Helge Sverre, under the MIT License.
   https://github.com/HelgeSverre/rust-vst3-host
   See engine/vendor/vst3-host/LICENSE.
+
+Instruments (in the release's instruments download, not in this repository):
+
+  Electric Piano: samples from jRhodes3d by Jeff Learman,
+    https://github.com/sfzinstruments/jlearman.jRhodes3d (commit 4508215),
+    under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+  Grand Piano: Salamander Grand Piano V3 by Alexander Holm, via FreePats,
+    https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html,
+    under CC BY 3.0, https://creativecommons.org/licenses/by/3.0/
+
+  Under CC0 (no credit required, credited anyway):
+    Upright Bass: Meatbass by Karoryfer (D. Smolken), sfzinstruments (commit ac9e859)
+    Electric Bass: FingerBassYR by Andrea Biasior, FreePats
+    Organ: Drawbar Organ Emulation by Roberto, FreePats
+    Nylon Guitar: Spanish Classical Guitar, FreePats
+    Brushes Kit: Swirly Drums by Karoryfer, sfzinstruments (commit c40dafe)
+    Sticks Kit and the kicks: Virtuosity Drums by Versilian Studios and Karoryfer,
+      sfzinstruments (commit 9f04cf9)
+    Latin Percussion: Versilian Community Sample Library (VCSL) (commit c1ea7bc),
+      and Swirly Drums

@@ -63,7 +63,7 @@ BUILD = ROOT / "tools" / "build_project.py"
 # Device order in a generated project, which is also the mixer channel order.
 # The built-in comping has these three; a style project can have up to eight
 # (the mixer's channels), and the player reports the real list after each load.
-PARTS = ["Rhodes", "Bass", "Drums"]
+PARTS = ["Piano", "Bass", "Drums"]
 
 
 def role_of(name: str) -> str:

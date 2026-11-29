@@ -37,11 +37,11 @@ STEMS = {
     "mix": "Mixolydian", "mixo": "Mixolydian", "aeo": "Aeolian", "loc": "Locrian",
     "mel": "Melodic Minor", "melmin": "Melodic Minor",
     "har": "Harmonic Minor", "harm": "Harmonic Minor",
-    "dim": "Diminished", "half": "Half Diminished", "halfdim": "Half Diminished",
-    "alt": "Altered", "altdomo": "Altered Dominant dim7", "ado": "Altered Dominant dim7",
-    "wt": "Whole Tone", "wholetone": "Whole Tone", "mixaug": "Mixolydian Augmented",
+    "dim": "Diminished", "hw": "Half-Whole Diminished", "half": "Locrian #2", "halfdim": "Locrian #2",
+    "alt": "Altered", "altbb7": "Altered bb7",
+    "wt": "Whole Tone", "wholetone": "Whole Tone",
     "blu": "Blues", "blues": "Blues", "maj": "Major Blues", "majblues": "Major Blues",
-    "insen": "Insen add13",
+    "pent": "Major Pentatonic", "minpent": "Minor Pentatonic", "bebop": "Bebop Dominant",
 }
 
 # The stem runs up to the first alteration, which starts at a b/#/n or a digit.
@@ -112,6 +112,9 @@ def resolve(raw: str) -> str | None:
     for candidate in (f"{full} {' '.join(parts)}".strip(), full):
         if candidate in scales:
             return candidate
+        hit = by_alias().get(candidate.replace(" ", "").lower())
+        if hit:
+            return hit
     return None
 
 
