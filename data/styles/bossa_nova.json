@@ -1,0 +1,369 @@
+{
+ "name": "bossa_nova",
+ "label": "Bossa Nova",
+ "group": "Latin",
+ "beats_per_bar": 4,
+ "feel": "even",
+ "description": "Straight-eighth bossa: nylon guitar playing the bass on 1, the and-of-2 and 3 with the chords in the bossa figure, root-and-fifth bass, cross-stick clave, hi-hat eighths.",
+ "tempo": 140,
+ "tempo_min": 90,
+ "tempo_max": 200,
+ "instruments": {
+  "piano": "Nylon Guitar",
+  "bass": "Upright Bass",
+  "drums": "Sticks Kit"
+ },
+ "labels": {
+  "piano": "Guitar"
+ },
+ "mix": [
+  0.7,
+  0.75,
+  0.7
+ ],
+ "comp": {
+  "density_by_chorus": [
+   1.0,
+   1.0
+  ],
+  "top_note": 62,
+  "range": [
+   40,
+   67
+  ],
+  "velocity": [
+   0.6,
+   0.08
+  ],
+  "kinds": {
+   "close3": 1.0
+  }
+ },
+ "guitar": {
+  "thumb_prob": 1.0,
+  "thumb_range": [
+   40,
+   52
+  ],
+  "thumb_velocity": [
+   0.55,
+   0.65
+  ],
+  "push_slots": [],
+  "chord_range": [
+   50,
+   70
+  ],
+  "top_note": 65,
+  "chord_length": [
+   0.45,
+   1.4
+  ],
+  "chord_velocity": [
+   0.5,
+   0.62
+  ],
+  "phrase_bars": 4,
+  "figures": {
+   "rod": {
+    "slots": [
+     0,
+     4,
+     10,
+     14,
+     18,
+     22,
+     28
+    ],
+    "weight": 0.85
+   },
+   "straight": {
+    "slots": [
+     0,
+     4,
+     10,
+     14,
+     20,
+     28
+    ],
+    "weight": 0.1
+   },
+   "reversed": {
+    "slots": [
+     0,
+     4,
+     10,
+     14,
+     18,
+     24,
+     28
+    ],
+    "weight": 0.05
+   }
+  },
+  "thumb": {
+   "0": {
+    "tones": [
+     [
+      "R",
+      1.0
+     ]
+    ],
+    "length": 1.4
+   },
+   "6": {
+    "tones": [
+     [
+      "R",
+      1.0
+     ]
+    ],
+    "length": 0.45
+   },
+   "8": {
+    "tones": [
+     [
+      "5",
+      1.0
+     ]
+    ],
+    "length": 1.9
+   },
+   "16": {
+    "tones": [
+     [
+      "R",
+      1.0
+     ]
+    ],
+    "length": 1.9
+   },
+   "24": {
+    "tones": [
+     [
+      "5",
+      1.0
+     ]
+    ],
+    "length": 1.9
+   }
+  },
+  "voicing": "four"
+ },
+ "bass": {
+  "range": [
+   33,
+   50
+  ],
+  "velocity_range": [
+   0.62,
+   0.74
+  ],
+  "pattern": {
+   "0": {
+    "prob": 1.0,
+    "tones": [
+     [
+      "R",
+      1.0
+     ]
+    ],
+    "length": 1.4
+   },
+   "6": {
+    "prob": 0.8,
+    "tones": [
+     [
+      "R",
+      1.0
+     ]
+    ],
+    "length": 0.45
+   },
+   "8": {
+    "prob": 1.0,
+    "tones": [
+     [
+      "5",
+      0.85
+     ],
+     [
+      "R",
+      0.15
+     ]
+    ],
+    "length": 1.8
+   }
+  }
+ },
+ "drums": {
+  "ending_note": 43,
+  "patterns": [
+   {
+    "note": 36,
+    "slots": [
+     1,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.9,
+     0.0,
+     1,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.9,
+     0.0,
+     1,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.9,
+     0.0,
+     1,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.9,
+     0.0
+    ],
+    "velocity": [
+     0.45,
+     0.55
+    ]
+   },
+   {
+    "note": 38,
+    "slots": [
+     0.95,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.95,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.95,
+     0.0,
+     0.0,
+     0.0,
+     0.3,
+     0.0,
+     0.0,
+     0.0,
+     0.7,
+     0.0,
+     0.3,
+     0.0,
+     0.0,
+     0.0,
+     0.7,
+     0.0,
+     0.3,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "velocity": [
+     0.55,
+     0.65
+    ]
+   },
+   {
+    "note": 40,
+    "slots": [
+     0.85,
+     0.0,
+     0.85,
+     0.0,
+     0.85,
+     0.0,
+     0.85,
+     0.0,
+     0.85,
+     0.0,
+     0.85,
+     0.0,
+     0.85,
+     0.0,
+     0.85,
+     0.0,
+     0.85,
+     0.0,
+     0.85,
+     0.0,
+     0.85,
+     0.0,
+     0.85,
+     0.0,
+     0.85,
+     0.0,
+     0.85,
+     0.0,
+     0.85,
+     0.0,
+     0.85,
+     0.0
+    ],
+    "velocity": [
+     0.32,
+     0.42
+    ]
+   },
+   {
+    "note": 39,
+    "slots": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.4,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.4,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.4,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.4,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "velocity": [
+     0.4,
+     0.5
+    ]
+   }
+  ]
+ },
+ "notes": "Guitar figure and the other parts' chances per sixteenth are set from measurements of the bossa reference styles; the grooves are the standard bossa nova ones."
+}

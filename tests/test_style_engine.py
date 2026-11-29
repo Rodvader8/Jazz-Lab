@@ -43,6 +43,8 @@ class EveryStyle(unittest.TestCase):
         be answered, but never within min_gap beats of the hit before."""
         for name in STYLES:
             style = R.load_style(name)
+            if style.get("feel") == "even":       # a bossa guitar is an ostinato, not comping hits
+                continue
             for tempo in (120, 200, 280):
                 for song in TUNES:
                     chart = R.chart_from_jazzlab(song) | {"tempo": tempo}

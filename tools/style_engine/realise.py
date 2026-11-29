@@ -186,9 +186,17 @@ class Realiser:
                 density = lo + (hi - lo) * shape[min(c, 3) if c < choruses - 1 else 3]
             busy = density / ((lo + hi) / 2)
             seq += [(ch | {"beat": ch["beat"] + offset}, busy) for ch in chart["chords"]]
-            parts["bass"] += self.bass(chart, offset, c, bpb)
-            parts["drums"] += self.drums(total, offset, bpb)
-        parts["piano"] = self.comp(chart, seq, choruses * total, bpb)
+            if self.s.get("feel") == "even":
+                parts["bass"] += self.bass_even(chart, offset)
+                parts["drums"] += self.drums_even(total, offset)
+            else:
+                parts["bass"] += self.bass(chart, offset, c, bpb)
+                parts["drums"] += self.drums(total, offset, bpb)
+        if self.s.get("feel") == "even":
+            parts["piano"] = self.comp_even([c for c, _ in seq], choruses * total)
+            self._hit_log = []
+        else:
+            parts["piano"] = self.comp(chart, seq, choruses * total, bpb)
         hit_log = self._hit_log
         end = choruses * total
         if ending:
@@ -410,6 +418,103 @@ class Realiser:
             prev = line[-1]
         return notes
 
+    # -- straight-eighth styles (bossa nova) --
+    # Patterns are probabilities per sixteenth over a two-bar cycle (32 slots), so
+    # every cycle is a fresh take on the same groove.
+
+    @staticmethod
+    def _sounding(chords: list[dict], t: float) -> dict:
+        for c in chords:
+            if c["beat"] <= t < c["beat"] + c["beats"]:
+                return c
+        return chords[-1]
+
+    def _tone(self, chord: dict, choice: list, near_to: int, low: int, high: int) -> int:
+        names, weights = zip(*choice)
+        pick = self.rng.choices(names, weights)[0]
+        root = B.PITCH[chord["root"]]
+        fifth = 7 if "b5" not in chord["quality"] and "dim" not in chord["quality"] else 6
+        pc = (root + {"R": 0, "5": fifth}.get(pick, 0)) % 12
+        return B.near(pc, near_to, low, high)
+
+    def comp_even(self, chords: list[dict], total: float) -> list[dict]:
+        """A guitar's bossa: the thumb on the beats (root and fifth), chords on the
+        syncopated off-beats, the next chord pushed in on the and-of-4."""
+        gs = self.s["guitar"]
+        low, high = gs["chord_range"]
+        tlo, thi = gs["thumb_range"]
+        notes, previous, thumb_last = [], None, (tlo + thi) // 2
+        cycles = int(math.ceil(total / 8))
+        figures = gs["figures"]
+        names = list(figures)
+        figure = names[0]
+        for cyc in range(cycles):
+            # A guitarist holds one figure through a phrase; a new phrase may switch.
+            if cyc % max(1, gs["phrase_bars"] // 2) == 0:
+                figure = self.rng.choices(names, [figures[n]["weight"] for n in names])[0]
+            chords_on = set(figures[figure]["slots"])
+            for slot in range(32):
+                t = cyc * 8 + slot / 4
+                if t >= total:
+                    break
+                thumb = gs["thumb"].get(str(slot))
+                if thumb and self.rng.random() < gs["thumb_prob"]:
+                    chord = self._sounding(chords, t)
+                    key = self._tone(chord, thumb["tones"], thumb_last, tlo, thi)
+                    thumb_last = key
+                    notes.append({"key": key, "start": round(t, 4), "length": thumb["length"],
+                                  "velocity": round(self.rng.uniform(*gs["thumb_velocity"]), 3)})
+                if slot in chords_on:
+                    chord = self._sounding(chords, t)
+                    nxt = self._sounding(chords, t + 0.5)
+                    if nxt is not chord and slot in gs["push_slots"]:
+                        chord = nxt
+                    keys = place(chord, gs.get("voicing", "close3"), previous, gs["top_note"], low, high)
+                    previous = keys
+                    gap = min([x for x in chords_on if x > slot] or [32 + min(chords_on)]) - slot
+                    length = min(self.rng.uniform(*gs["chord_length"]), gap / 4 - 0.05)
+                    vel = round(self.rng.uniform(*gs["chord_velocity"]), 3)
+                    for k in keys:
+                        notes.append({"key": int(k), "start": round(t, 4), "length": round(length, 3), "velocity": vel})
+        return notes
+
+    def bass_even(self, chart: dict, offset: float) -> list[dict]:
+        bs = self.s["bass"]
+        low, high = bs["range"]
+        chords = chart["chords"]
+        total = chart["total"]
+        notes, last = [], (low + high) // 2
+        for bar in range(int(total // 4)):
+            for slot_str, spec in bs["pattern"].items():
+                slot = int(slot_str)
+                t = bar * 4 + slot / 4
+                if t >= total or self.rng.random() >= spec["prob"]:
+                    continue
+                chord = self._sounding(chords, t)
+                nxt = self._sounding(chords, t + 0.5)
+                if nxt is not chord and self.rng.random() < spec.get("push_next", 0):
+                    chord = nxt
+                key = self._tone(chord, spec["tones"], last, low, high)
+                last = key
+                notes.append({"key": key, "start": round(offset + t, 4), "length": spec["length"],
+                              "velocity": round(self.rng.uniform(*bs["velocity_range"]), 3)})
+        return notes
+
+    def drums_even(self, total: float, offset: float) -> list[dict]:
+        notes = []
+        for layer in self.s["drums"]["patterns"]:
+            for cyc in range(int(math.ceil(total / 8))):
+                for slot, prob in enumerate(layer["slots"]):
+                    t = cyc * 8 + slot / 4
+                    if t >= total or self.rng.random() >= prob:
+                        continue
+                    lo, hi = layer.get("velocity", [0.5, 0.7])
+                    if slot % 4 == 0:
+                        lo, hi = lo + 0.05, hi + 0.05
+                    notes.append({"key": layer["note"], "start": round(offset + t, 4), "length": 0.3,
+                                  "velocity": round(min(1.0, self.rng.uniform(lo, hi)), 3)})
+        return notes
+
     # -- drums --
 
     def drums(self, total: float, offset: float, bpb: int) -> list[dict]:
@@ -504,8 +609,8 @@ def to_project(result: dict, tempo: float | None = None, patches: dict | None = 
         instrument = (patches or {}).get(part) or style["instruments"][part]
         folder = "drum_sampler" if part == "drums" else "multi_sampler"
         dev = i + 1
-        rack.append(B.device(dev, B.load_patch(f"{folder}/{instrument}.orpt"),
-                             f"{part.title()} ({instrument})"))
+        label = style.get("labels", {}).get(part, part.title())
+        rack.append(B.device(dev, B.load_patch(f"{folder}/{instrument}.orpt"), f"{label} ({instrument})"))
         for port in (0, 1):
             conns.append({"from": {"device": dev, "port": port},
                           "to": {"device": B.HARDWARE_ID, "port": i * 2 + port}})

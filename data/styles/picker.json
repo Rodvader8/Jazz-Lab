@@ -31,6 +31,20 @@
      "kit": "Sticks Kit"
     }
    ]
+  },
+  {
+   "label": "Latin",
+   "styles": [
+    {
+     "name": "bossa_nova",
+     "tempo": 140,
+     "tempo_min": 90,
+     "tempo_max": 200,
+     "beats_per_bar": 4,
+     "description": "Straight-eighth bossa: nylon guitar with the thumb on the beats and chords on the off-beats, root-and-fifth bass, cross-stick clave, hi-hat eighths.",
+     "kit": "Sticks Kit"
+    }
+   ]
   }
  ]
 }
