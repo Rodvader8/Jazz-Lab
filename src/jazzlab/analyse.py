@@ -215,13 +215,18 @@ def key_areas(chords: list[dict], model: dict, home: str, penalty: float = CHANG
     return path[::-1]
 
 
-def analyse(song: dict, model: dict, key: str | None = None) -> dict:
+def analyse(song: dict, model: dict | None, key: str | None = None) -> dict:
     """A copy of `song` with key, function and scale filled in on every chord.
+
+    Without a trained model the standard-theory rules analyser does it (jazzlab.rules).
 
     `key` forces the key; otherwise the song's own key is used if it names one the
     chart plausibly lives in, else it is detected. The result records which, under
     ``analysis``, so a wrong key is visible instead of silent.
     """
+    if not model:
+        from . import rules
+        return rules.analyse(song, key=normalise_key(key) or normalise_key(song.get("key")))
     out = copy.deepcopy(song)
     given = normalise_key(key) or normalise_key(song.get("key"))
     detected, margin = detect_key(song, model)

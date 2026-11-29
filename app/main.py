@@ -323,7 +323,7 @@ def add_imported(songs_read: list[dict], tag: str = "iReal") -> list[dict]:
             n += 1
             title = f"{song['title']} ({n})"
         song = song | {"title": title}
-        if model and song["chords"]:
+        if song["chords"]:                         # the trained analyser if there is one, else the rules
             song = analysis.analyse(song, model)
         mine[title.lower()] = song["uid"]
         to_save.append(song)
@@ -519,14 +519,8 @@ def harmonised(song: dict, harmony: str = "", hseed: int = 1, subs: str = "") ->
         out, token = H.negative_song(song, prior), "negative"
     else:
         return song, ""
-    if model:
-        out = analysis.analyse(out, model, key=song.get("key")) | {
-            k: out[k] for k in ("substitutions", "negative_harmony") if k in out}
-    else:
-        for c in out["chords"]:
-            if c.get("root") and not c.get("scale"):
-                usual = H.alternates(c["root"], c["quality"], song.get("key"), None, 1)
-                c["scale"] = usual[0]["scale"] if usual else None
+    out = analysis.analyse(out, model, key=song.get("key")) | {
+        k: out[k] for k in ("substitutions", "negative_harmony") if k in out}
     return out, token
 
 

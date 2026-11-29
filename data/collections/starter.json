@@ -26,7 +26,7 @@
     "key": "F",
     "inversion": null,
     "ending": null,
-    "function": "I7",
+    "function": "V7/IV",
     "scale": "Mixolydian"
    },
    {
@@ -65,7 +65,7 @@
     "key": "F",
     "inversion": null,
     "ending": null,
-    "function": "I7",
+    "function": "V7/IV",
     "scale": "Mixolydian"
    },
    {
@@ -202,7 +202,7 @@
     "key": "Bb",
     "inversion": null,
     "ending": null,
-    "function": "I7",
+    "function": "V7/IV",
     "scale": "Mixolydian"
    },
    {
@@ -241,7 +241,7 @@
     "key": "Bb",
     "inversion": null,
     "ending": null,
-    "function": "I7",
+    "function": "V7/IV",
     "scale": "Mixolydian"
    },
    {
@@ -378,7 +378,7 @@
     "key": "F",
     "inversion": null,
     "ending": null,
-    "function": "I7",
+    "function": "V7/IV",
     "scale": "Mixolydian"
    },
    {
@@ -456,7 +456,7 @@
     "key": "F",
     "inversion": null,
     "ending": null,
-    "function": "#ivo7",
+    "function": "#IVdim7",
     "scale": "Diminished"
    },
    {
@@ -482,7 +482,7 @@
     "key": "F",
     "inversion": null,
     "ending": null,
-    "function": "ii\u00f87/ii",
+    "function": "ii7b5/II",
     "scale": "Locrian #2"
    },
    {
@@ -495,7 +495,7 @@
     "key": "F",
     "inversion": null,
     "ending": null,
-    "function": "V7b9/ii",
+    "function": "V7/II",
     "scale": "Phrygian Dominant"
    },
    {
@@ -547,7 +547,7 @@
     "key": "F",
     "inversion": null,
     "ending": null,
-    "function": "V7b9/ii",
+    "function": "V7/II",
     "scale": "Phrygian Dominant"
    },
    {
@@ -710,7 +710,7 @@
     "key": "c",
     "inversion": null,
     "ending": null,
-    "function": "bVI7",
+    "function": "subV7/V",
     "scale": "Lydian b7"
    },
    {
@@ -723,7 +723,7 @@
     "key": "c",
     "inversion": null,
     "ending": null,
-    "function": "V7#9",
+    "function": "V7",
     "scale": "Altered"
    },
    {
@@ -749,7 +749,7 @@
     "key": "c",
     "inversion": null,
     "ending": null,
-    "function": "ii\u00f87",
+    "function": "ii7b5",
     "scale": "Locrian #2"
    },
    {
@@ -762,7 +762,7 @@
     "key": "c",
     "inversion": null,
     "ending": null,
-    "function": "V7b9",
+    "function": "V7",
     "scale": "Phrygian Dominant"
    }
   ],
@@ -950,7 +950,7 @@
     "key": "Bb",
     "inversion": null,
     "ending": null,
-    "function": "#ivo7",
+    "function": "#IVdim7",
     "scale": "Diminished"
    },
    {
@@ -963,7 +963,7 @@
     "key": "Bb",
     "inversion": null,
     "ending": null,
-    "function": "ii7/ii",
+    "function": "ii7/II",
     "scale": "Dorian"
    },
    {
@@ -976,8 +976,8 @@
     "key": "Bb",
     "inversion": null,
     "ending": null,
-    "function": "V7/ii",
-    "scale": "Mixolydian"
+    "function": "V7/II",
+    "scale": "Phrygian Dominant"
    },
    {
     "beat": 28,
@@ -1158,7 +1158,7 @@
     "key": "Bb",
     "inversion": null,
     "ending": null,
-    "function": "#ivo7",
+    "function": "#IVdim7",
     "scale": "Diminished"
    },
    {
@@ -1197,7 +1197,7 @@
     "key": "Bb",
     "inversion": null,
     "ending": null,
-    "function": "I6",
+    "function": "I",
     "scale": "Ionian"
    },
    {
@@ -1211,7 +1211,7 @@
     "inversion": null,
     "ending": null,
     "function": "III7",
-    "scale": "Lydian b7"
+    "scale": "Mixolydian"
    },
    {
     "beat": 68,
@@ -1237,7 +1237,7 @@
     "inversion": null,
     "ending": null,
     "function": "VI7",
-    "scale": "Lydian b7"
+    "scale": "Mixolydian"
    },
    {
     "beat": 76,
@@ -1263,7 +1263,7 @@
     "inversion": null,
     "ending": null,
     "function": "II7",
-    "scale": "Lydian b7"
+    "scale": "Mixolydian"
    },
    {
     "beat": 84,
@@ -1457,7 +1457,7 @@
     "key": "Bb",
     "inversion": null,
     "ending": null,
-    "function": "#ivo7",
+    "function": "#IVdim7",
     "scale": "Diminished"
    },
    {
@@ -1496,7 +1496,7 @@
     "key": "Bb",
     "inversion": null,
     "ending": null,
-    "function": "I6",
+    "function": "I",
     "scale": "Ionian"
    }
   ],
@@ -1593,7 +1593,7 @@
     "key": "Eb",
     "inversion": null,
     "ending": null,
-    "function": "ii7/ii",
+    "function": "ii7/II",
     "scale": "Dorian"
    },
    {
@@ -1606,8 +1606,8 @@
     "key": "Eb",
     "inversion": null,
     "ending": null,
-    "function": "V7/ii",
-    "scale": "Mixolydian"
+    "function": "V7/II",
+    "scale": "Phrygian Dominant"
    },
    {
     "beat": 24,
@@ -1697,7 +1697,7 @@
     "key": "Eb",
     "inversion": null,
     "ending": null,
-    "function": "ii7/ii",
+    "function": "ii7/II",
     "scale": "Dorian"
    },
    {
@@ -1710,8 +1710,8 @@
     "key": "Eb",
     "inversion": null,
     "ending": null,
-    "function": "V7/ii",
-    "scale": "Mixolydian"
+    "function": "V7/II",
+    "scale": "Phrygian Dominant"
    },
    {
     "beat": 52,
@@ -1801,7 +1801,7 @@
     "key": "Eb",
     "inversion": null,
     "ending": null,
-    "function": "iv6",
+    "function": "iv",
     "scale": "Melodic Minor"
    },
    {
@@ -1840,8 +1840,8 @@
     "key": "Eb",
     "inversion": null,
     "ending": null,
-    "function": "II7",
-    "scale": "Lydian b7"
+    "function": "V7/V",
+    "scale": "Mixolydian"
    },
    {
     "beat": 84,
@@ -1944,7 +1944,7 @@
     "key": "Eb",
     "inversion": null,
     "ending": null,
-    "function": "ii7/ii",
+    "function": "ii7/II",
     "scale": "Dorian"
    },
    {
@@ -1957,8 +1957,8 @@
     "key": "Eb",
     "inversion": null,
     "ending": null,
-    "function": "V7/ii",
-    "scale": "Mixolydian"
+    "function": "V7/II",
+    "scale": "Phrygian Dominant"
    },
    {
     "beat": 116,
@@ -2632,7 +2632,7 @@
     "key": "c",
     "inversion": null,
     "ending": null,
-    "function": "ii\u00f87",
+    "function": "ii7b5",
     "scale": "Locrian #2"
    },
    {
@@ -2645,7 +2645,7 @@
     "key": "c",
     "inversion": null,
     "ending": null,
-    "function": "V7b9",
+    "function": "V7",
     "scale": "Phrygian Dominant"
    },
    {
@@ -2658,7 +2658,7 @@
     "key": "c",
     "inversion": null,
     "ending": null,
-    "function": "i6",
+    "function": "i",
     "scale": "Melodic Minor"
    },
    {
@@ -2671,7 +2671,7 @@
     "key": "bb",
     "inversion": null,
     "ending": null,
-    "function": "ii\u00f87",
+    "function": "ii7b5",
     "scale": "Locrian #2"
    },
    {
@@ -2684,7 +2684,7 @@
     "key": "bb",
     "inversion": null,
     "ending": null,
-    "function": "V7b9",
+    "function": "V7",
     "scale": "Phrygian Dominant"
    },
    {
@@ -2697,7 +2697,7 @@
     "key": "bb",
     "inversion": null,
     "ending": null,
-    "function": "i6",
+    "function": "i",
     "scale": "Melodic Minor"
    },
    {
@@ -2710,7 +2710,7 @@
     "key": "ab",
     "inversion": null,
     "ending": null,
-    "function": "ii\u00f87",
+    "function": "ii7b5",
     "scale": "Locrian #2"
    },
    {
@@ -2723,7 +2723,7 @@
     "key": "ab",
     "inversion": null,
     "ending": null,
-    "function": "V7b9",
+    "function": "V7",
     "scale": "Phrygian Dominant"
    },
    {
@@ -2736,7 +2736,7 @@
     "key": "ab",
     "inversion": null,
     "ending": null,
-    "function": "i6",
+    "function": "i",
     "scale": "Melodic Minor"
    },
    {
@@ -2749,7 +2749,7 @@
     "key": "f#",
     "inversion": null,
     "ending": null,
-    "function": "ii\u00f87",
+    "function": "ii7b5",
     "scale": "Locrian #2"
    },
    {
@@ -2762,7 +2762,7 @@
     "key": "f#",
     "inversion": null,
     "ending": null,
-    "function": "V7b9",
+    "function": "V7",
     "scale": "Phrygian Dominant"
    },
    {
@@ -2775,7 +2775,7 @@
     "key": "f#",
     "inversion": null,
     "ending": null,
-    "function": "i6",
+    "function": "i",
     "scale": "Melodic Minor"
    },
    {
@@ -2788,7 +2788,7 @@
     "key": "e",
     "inversion": null,
     "ending": null,
-    "function": "ii\u00f87",
+    "function": "ii7b5",
     "scale": "Locrian #2"
    },
    {
@@ -2801,7 +2801,7 @@
     "key": "e",
     "inversion": null,
     "ending": null,
-    "function": "V7b9",
+    "function": "V7",
     "scale": "Phrygian Dominant"
    },
    {
@@ -2814,7 +2814,7 @@
     "key": "e",
     "inversion": null,
     "ending": null,
-    "function": "i6",
+    "function": "i",
     "scale": "Melodic Minor"
    },
    {
@@ -2827,7 +2827,7 @@
     "key": "d",
     "inversion": null,
     "ending": null,
-    "function": "ii\u00f87",
+    "function": "ii7b5",
     "scale": "Locrian #2"
    },
    {
@@ -2840,7 +2840,7 @@
     "key": "d",
     "inversion": null,
     "ending": null,
-    "function": "V7b9",
+    "function": "V7",
     "scale": "Phrygian Dominant"
    },
    {
@@ -2853,7 +2853,7 @@
     "key": "d",
     "inversion": null,
     "ending": null,
-    "function": "i6",
+    "function": "i",
     "scale": "Melodic Minor"
    },
    {
@@ -2866,7 +2866,7 @@
     "key": "c#",
     "inversion": null,
     "ending": null,
-    "function": "ii\u00f87",
+    "function": "ii7b5",
     "scale": "Locrian #2"
    },
    {
@@ -2879,7 +2879,7 @@
     "key": "c#",
     "inversion": null,
     "ending": null,
-    "function": "V7b9",
+    "function": "V7",
     "scale": "Phrygian Dominant"
    },
    {
@@ -2892,7 +2892,7 @@
     "key": "c#",
     "inversion": null,
     "ending": null,
-    "function": "i6",
+    "function": "i",
     "scale": "Melodic Minor"
    },
    {
@@ -2905,7 +2905,7 @@
     "key": "b",
     "inversion": null,
     "ending": null,
-    "function": "ii\u00f87",
+    "function": "ii7b5",
     "scale": "Locrian #2"
    },
    {
@@ -2918,7 +2918,7 @@
     "key": "b",
     "inversion": null,
     "ending": null,
-    "function": "V7b9",
+    "function": "V7",
     "scale": "Phrygian Dominant"
    },
    {
@@ -2931,7 +2931,7 @@
     "key": "b",
     "inversion": null,
     "ending": null,
-    "function": "i6",
+    "function": "i",
     "scale": "Melodic Minor"
    },
    {
@@ -2944,7 +2944,7 @@
     "key": "a",
     "inversion": null,
     "ending": null,
-    "function": "ii\u00f87",
+    "function": "ii7b5",
     "scale": "Locrian #2"
    },
    {
@@ -2957,7 +2957,7 @@
     "key": "a",
     "inversion": null,
     "ending": null,
-    "function": "V7b9",
+    "function": "V7",
     "scale": "Phrygian Dominant"
    },
    {
@@ -2970,7 +2970,7 @@
     "key": "a",
     "inversion": null,
     "ending": null,
-    "function": "i6",
+    "function": "i",
     "scale": "Melodic Minor"
    },
    {
@@ -2983,7 +2983,7 @@
     "key": "g",
     "inversion": null,
     "ending": null,
-    "function": "ii\u00f87",
+    "function": "ii7b5",
     "scale": "Locrian #2"
    },
    {
@@ -2996,7 +2996,7 @@
     "key": "g",
     "inversion": null,
     "ending": null,
-    "function": "V7b9",
+    "function": "V7",
     "scale": "Phrygian Dominant"
    },
    {
@@ -3009,7 +3009,7 @@
     "key": "g",
     "inversion": null,
     "ending": null,
-    "function": "i6",
+    "function": "i",
     "scale": "Melodic Minor"
    },
    {
@@ -3022,7 +3022,7 @@
     "key": "f",
     "inversion": null,
     "ending": null,
-    "function": "ii\u00f87",
+    "function": "ii7b5",
     "scale": "Locrian #2"
    },
    {
@@ -3035,7 +3035,7 @@
     "key": "f",
     "inversion": null,
     "ending": null,
-    "function": "V7b9",
+    "function": "V7",
     "scale": "Phrygian Dominant"
    },
    {
@@ -3048,7 +3048,7 @@
     "key": "f",
     "inversion": null,
     "ending": null,
-    "function": "i6",
+    "function": "i",
     "scale": "Melodic Minor"
    },
    {
@@ -3061,7 +3061,7 @@
     "key": "eb",
     "inversion": null,
     "ending": null,
-    "function": "ii\u00f87",
+    "function": "ii7b5",
     "scale": "Locrian #2"
    },
    {
@@ -3074,7 +3074,7 @@
     "key": "eb",
     "inversion": null,
     "ending": null,
-    "function": "V7b9",
+    "function": "V7",
     "scale": "Phrygian Dominant"
    },
    {
@@ -3087,7 +3087,7 @@
     "key": "eb",
     "inversion": null,
     "ending": null,
-    "function": "i6",
+    "function": "i",
     "scale": "Melodic Minor"
    }
   ],
@@ -3133,7 +3133,7 @@
     "key": "C",
     "inversion": null,
     "ending": null,
-    "function": "V7b9/ii",
+    "function": "V7/II",
     "scale": "Phrygian Dominant"
    },
    {
@@ -3172,7 +3172,7 @@
     "key": "C",
     "inversion": null,
     "ending": null,
-    "function": "ii7/ii",
+    "function": "ii7/II",
     "scale": "Dorian"
    },
    {
@@ -3185,8 +3185,8 @@
     "key": "C",
     "inversion": null,
     "ending": null,
-    "function": "V7/ii",
-    "scale": "Mixolydian"
+    "function": "V7/II",
+    "scale": "Phrygian Dominant"
    },
    {
     "beat": 12,
@@ -3237,7 +3237,7 @@
     "key": "C",
     "inversion": null,
     "ending": null,
-    "function": "bIII7",
+    "function": "subV7/II",
     "scale": "Lydian b7"
    },
    {
@@ -3263,7 +3263,7 @@
     "key": "C",
     "inversion": null,
     "ending": null,
-    "function": "bII7",
+    "function": "subV7",
     "scale": "Lydian b7"
    },
    {
@@ -3289,8 +3289,8 @@
     "key": "C",
     "inversion": null,
     "ending": null,
-    "function": "V7/ii",
-    "scale": "Mixolydian"
+    "function": "V7/II",
+    "scale": "Phrygian Dominant"
    },
    {
     "beat": 28,
@@ -3632,7 +3632,7 @@
     "key": "F",
     "inversion": null,
     "ending": null,
-    "function": "ii7/ii",
+    "function": "ii7/II",
     "scale": "Dorian"
    },
    {
@@ -3645,7 +3645,7 @@
     "key": "F",
     "inversion": null,
     "ending": null,
-    "function": "V7b9/ii",
+    "function": "V7/II",
     "scale": "Phrygian Dominant"
    },
    {
@@ -3697,7 +3697,7 @@
     "key": "F",
     "inversion": null,
     "ending": null,
-    "function": "I7",
+    "function": "V7/IV",
     "scale": "Mixolydian"
    },
    {
@@ -3723,7 +3723,7 @@
     "key": "F",
     "inversion": null,
     "ending": null,
-    "function": "iv6",
+    "function": "iv",
     "scale": "Melodic Minor"
    },
    {
@@ -3736,7 +3736,7 @@
     "key": "F",
     "inversion": null,
     "ending": null,
-    "function": "ii7/ii",
+    "function": "ii7/II",
     "scale": "Dorian"
    },
    {
@@ -3749,7 +3749,7 @@
     "key": "F",
     "inversion": null,
     "ending": null,
-    "function": "V7b9/ii",
+    "function": "V7/II",
     "scale": "Phrygian Dominant"
    },
    {

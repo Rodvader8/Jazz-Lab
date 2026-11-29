@@ -16,12 +16,12 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "collections" / "starter.json"
+import sys  # noqa: E402
+sys.path.insert(0, str(ROOT / "src"))
+from jazzlab import rules  # noqa: E402
 
 PC = {"C": 0, "C#": 1, "Db": 1, "D": 2, "D#": 3, "Eb": 3, "E": 4, "F": 5, "F#": 6, "Gb": 6,
       "G": 7, "G#": 8, "Ab": 8, "A": 9, "A#": 10, "Bb": 10, "B": 11, "Cb": 11}
-MAJOR_NUMERALS = {0: "I", 1: "bII", 2: "II", 3: "bIII", 4: "III", 5: "IV", 6: "#IV", 7: "V",
-                  8: "bVI", 9: "VI", 10: "bVII", 11: "VII"}
-MINOR_QUALITIES = ("-", "dim", "-7b5")
 
 # Each tune: title, key, meter, tempo, sections [(label, bar)], bars written "|"-separated,
 # with two chords in a bar split by a space. "%" repeats the bar before.
@@ -71,73 +71,6 @@ def split(symbol: str) -> tuple[str, str]:
     return m.group(1), m.group(2)
 
 
-def numeral(root_pc: int, key: str, quality: str) -> str:
-    tonic = PC[key[0].upper() + key[1:]]
-    n = MAJOR_NUMERALS[(root_pc - tonic) % 12]
-    return n.lower() if quality.startswith(MINOR_QUALITIES) else n
-
-
-def function(chord: dict, nxt: dict | None, key: str, prev: dict | None = None,
-             after: dict | None = None) -> str:
-    """Roman-numeral function, with secondary dominants named by where they resolve."""
-    q, r = chord["quality"], PC[chord["root"]]
-    tonic = PC[key[0].upper() + key[1:]]
-    if q.startswith("7") and (r - tonic) % 12 == 0:
-        # A tonic dominant, as in a blues - unless its own ii comes first, which makes it V of IV.
-        if prev and prev["quality"] in ("-7", "-7b5") and (PC[prev["root"]] - r) % 12 == 7:
-            return f"V{q}/IV"
-        return f"I{q}"
-    # A ii (or half-diminished ii) before a dominant that resolves elsewhere: ii of that key.
-    if q in ("-7", "-7b5") and nxt and nxt["quality"].startswith("7") and (PC[nxt["root"]] - r) % 12 == 5:
-        target = (PC[nxt["root"]] + 5) % 12
-        if target != tonic:
-            t_numeral = MAJOR_NUMERALS[(target - tonic) % 12]
-            minor_target = q == "-7b5" or (after is not None and after["quality"].startswith("-")
-                                            and PC[after["root"]] == target)
-            t_numeral = t_numeral.lower() if minor_target else t_numeral
-            return f"ii{'ø7' if q == '-7b5' else '7'}/{t_numeral}"
-    tail = {"-7": "7", "-6": "6", "-7b5": "ø7", "dim7": "o7", "maj7": "maj7", "6": "6",
-            "7sus4": "7sus4"}.get(q, q)
-    base = numeral(r, key, q)
-    if q.startswith("7") and nxt and (r - PC[nxt["root"]]) % 12 == 7:
-        target = numeral(PC[nxt["root"]], key, nxt["quality"])
-        if target.upper() != "I":
-            return f"V{q}/{target}"
-        return f"V{q}"
-    return f"{base}{tail}"
-
-
-def scale(chord: dict, nxt: dict | None, key: str) -> str:
-    q, r = chord["quality"], PC[chord["root"]]
-    degree = (r - PC[key[0].upper() + key[1:]]) % 12
-    minor_key = key[0].islower()
-    if q in ("maj7", "6"):
-        return "Lydian" if degree == 5 and not minor_key else "Ionian"
-    if q == "-6":
-        return "Melodic Minor"
-    if q == "-7":
-        if minor_key and degree == 0:
-            return "Dorian"
-        if nxt and nxt["quality"].startswith("7") and (PC[nxt["root"]] - r) % 12 == 5:
-            return "Dorian"
-        return {4: "Phrygian", 9: "Aeolian"}.get(degree, "Dorian")
-    if q == "-7b5":
-        return "Locrian #2" if nxt and nxt["quality"] in ("7b9", "7#9", "7alt") else "Locrian"
-    if q == "dim7":
-        return "Diminished"
-    if q == "7b9":
-        return "Phrygian Dominant" if nxt and nxt["quality"].startswith("-") else "Half-Whole Diminished"
-    if q in ("7#9", "7alt"):
-        return "Altered"
-    if q == "7sus4":
-        return "Mixolydian sus"
-    if q == "7":
-        if degree in (0, 5, 7) or (nxt and (r - PC[nxt["root"]]) % 12 == 7):
-            return "Mixolydian"                   # tonic and IV dominants, and any V7 that resolves
-        return "Lydian b7"                        # bVII7, bVI7, II7 and other dominants that don't
-    return "Mixolydian"
-
-
 def tune(title: str, key: str, tempo: int, sections: list, written: str) -> dict:
     bars = [b.strip() for b in written.split("|")]
     flat: list[tuple[int, str, int]] = []           # (bar index, symbol, beats)
@@ -161,12 +94,11 @@ def tune(title: str, key: str, tempo: int, sections: list, written: str) -> dict
         chords.append({"beat": beat, "beats": beats, "symbol": symbol, "root": root, "quality": quality,
                        "bass": None, "key": key_of_bar.get(bar, key), "inversion": None, "ending": None})
         beat += beats
+    # Functions and chord-scales come from the same rules the app uses on imported charts.
+    looped = chords + chords[:2]                     # the form repeats, so the last chord leads to the first
     for i, c in enumerate(chords):
-        nxt = chords[i + 1] if i + 1 < len(chords) else chords[0]
-        prev = chords[i - 1] if i else None
-        after = chords[i + 2] if i + 2 < len(chords) else None
-        c["function"] = function(c, nxt, c["key"], prev, after)
-        c["scale"] = scale(c, nxt, c["key"])
+        c["function"] = rules.function(looped, i, c["key"])
+        c["scale"] = rules.scale(looped, i, c["key"])
     modulations = []
     for a, b in zip(chords, chords[1:]):
         if a["key"] != b["key"]:
