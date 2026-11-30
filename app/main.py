@@ -102,6 +102,15 @@ def check_line(line: str) -> None:
         raise HTTPException(400, "that value has a control character in it")
 
 
+NO_SOUND = ("Jazz Lab can't find a sound output. Check your speakers or headphones are "
+            "connected and your computer's sound is working, then try again.")
+
+
+def plain_error(error: str) -> str:
+    """What the player says when it can't start, in words for the person at the screen."""
+    return NO_SOUND if error.startswith("no audio device") else error
+
+
 class Player:
     """One long-lived player subprocess, serialised behind a lock.
 
@@ -128,7 +137,7 @@ class Player:
         )
         banner = json.loads(self._proc.stdout.readline() or "{}")
         if not banner.get("ok"):
-            raise RuntimeError(banner.get("error", "the player would not start"))
+            raise RuntimeError(plain_error(banner.get("error", "the player would not start")))
         self.loaded = None
         self.parts = list(PARTS)
         return self._proc
@@ -163,6 +172,12 @@ app = FastAPI(title="Jazz Lab")
 LOCAL_HOSTS = {"127.0.0.1", "localhost"}
 CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
        "object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'")
+
+
+@app.exception_handler(RuntimeError)
+async def player_trouble(request: Request, err: RuntimeError):
+    """The player couldn't start or stopped answering: say why, rather than a bare 500."""
+    return JSONResponse({"detail": str(err)}, status_code=503)
 
 
 @app.middleware("http")
@@ -919,7 +934,7 @@ def export(title: str, collection: str = DEFAULT_COLLECTION, key: str = "", styl
             return json.loads(proc.stdout.readline() or "{}")
         banner = json.loads(proc.stdout.readline() or "{}")
         if not banner.get("ok"):
-            raise HTTPException(500, banner.get("error", "the player would not start"))
+            raise HTTPException(503, plain_error(banner.get("error", "the player would not start")))
         reply = ask(f"load {path}")
         if not reply.get("ok"):
             raise HTTPException(500, reply.get("error", "the player refused the project"))
