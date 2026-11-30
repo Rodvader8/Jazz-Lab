@@ -47,6 +47,23 @@ iReal Pro's free playlists work straight away: Jazz 1460, Brazilian 220 and
 more at https://www.irealpro.com/main-playlists. Open a playlist, copy its
 link, and paste it into **Import**.
 
+## Sounds
+
+Every instrument is built from a free-licence sample library. The installer
+downloads them from the release, and `NOTICE` has the full credits.
+
+| Instrument | Library | Licence |
+|---|---|---|
+| Grand Piano | [Salamander Grand Piano V3](https://freepats.zenvoid.org/Piano/acoustic-grand-piano.html), Alexander Holm | CC BY 3.0 |
+| Electric Piano | [jRhodes3d](https://github.com/sfzinstruments/jlearman.jRhodes3d), Jeff Learman | CC BY 4.0 |
+| Organ | [Drawbar Organ Emulation](https://freepats.zenvoid.org/Organ/electric-organ.html), FreePats | CC0 |
+| Upright Bass | [Meatbass](https://github.com/sfzinstruments/karoryfer.meatbass), Karoryfer | CC0 |
+| Electric Bass | [FingerBassYR](https://freepats.zenvoid.org/ElectricGuitar/clean-electric-bass.html), Andrea Biasior, FreePats | CC0 |
+| Nylon Guitar | [Spanish Classical Guitar](https://freepats.zenvoid.org/Guitar/acoustic-guitar.html), FreePats | CC0 |
+| Brushes Kit | [Swirly Drums](https://github.com/sfzinstruments/karoryfer.swirly-drums), Karoryfer | CC0 |
+| Sticks Kit | [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums), Versilian Studios and Karoryfer | CC0 |
+| Latin Percussion | [VCSL](https://github.com/sgossner/VCSL), Versilian Studios, plus Swirly Drums | CC0 |
+
 ## Your own instruments
 
 Point **Import** at a folder of WAV files whose names end in their note
